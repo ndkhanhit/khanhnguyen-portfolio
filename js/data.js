@@ -46,12 +46,14 @@ window.TPL.DATA = {
     },
 
     chapters: [
-        { id: "home", code: "CH.00", labelVi: "Giới thiệu", labelEn: "Introduction", labelZh: "简介" },
-        { id: "publications", code: "CH.01", labelVi: "Nghiên cứu", labelEn: "Research", labelZh: "学术研究" },
-        { id: "projects", code: "CH.02", labelVi: "Dự án", labelEn: "Projects", labelZh: "精选项目" },
-        { id: "activities", code: "CH.03", labelVi: "Hành trình", labelEn: "Career", labelZh: "职业历程" },
-        { id: "awards", code: "CH.04", labelVi: "Chứng chỉ & Báo chí", labelEn: "Credentials & Press", labelZh: "资质与媒体" },
-        { id: "contact", code: "CH.05", labelVi: "Kết nối", labelEn: "Connect", labelZh: "联系合作" }
+        { id: "home", code: "CH.00", labelVi: "Giới thiệu", labelEn: "Home", labelZh: "首页" },
+        { id: "about", code: "CH.01", labelVi: "Năng lực", labelEn: "Capabilities", labelZh: "核心能力" },
+        { id: "publications", code: "CH.02", labelVi: "Nghiên cứu", labelEn: "Research", labelZh: "学术研究" },
+        { id: "projects", code: "CH.03", labelVi: "Dự án", labelEn: "Projects", labelZh: "精选项目" },
+        { id: "activities", code: "CH.04", labelVi: "Hành trình", labelEn: "Career", labelZh: "职业历程" },
+        { id: "awards", code: "CH.05", labelVi: "Chứng chỉ & Báo chí", labelEn: "Credentials & Press", labelZh: "资质与媒体" },
+        { id: "services", code: "CH.06", labelVi: "Dịch vụ", labelEn: "Services", labelZh: "合作服务" },
+        { id: "contact", code: "CH.07", labelVi: "Kết nối", labelEn: "Connect", labelZh: "联系合作" }
     ],
 
     systemPipeline: [
@@ -106,6 +108,7 @@ window.TPL.DATA = {
         {
             id: "project-01",
             index: "01",
+            category: "ai",
             type: "AI · EDTECH",
             typeEn: "AI · EDTECH",
             typeZh: "AI · 教育科技",
@@ -124,6 +127,7 @@ window.TPL.DATA = {
         {
             id: "project-02",
             index: "02",
+            category: "web",
             type: "AI · DU LỊCH THÔNG MINH",
             typeEn: "AI · SMART TOURISM",
             typeZh: "AI · 智慧旅游",
@@ -142,6 +146,7 @@ window.TPL.DATA = {
         {
             id: "project-03",
             index: "03",
+            category: "ai",
             type: "AGRITECH · AI",
             typeEn: "AGRITECH · AI",
             typeZh: "农业科技 · AI",
@@ -160,6 +165,7 @@ window.TPL.DATA = {
         {
             id: "project-04",
             index: "04",
+            category: "ai",
             type: "AGRITECH · CHUYỂN ĐỔI SỐ",
             typeEn: "AGRITECH · DIGITAL PLATFORM",
             typeZh: "农业科技 · 数字化平台",
@@ -210,6 +216,7 @@ window.TPL.DATA = {
         {
             id: "project-05",
             index: "05",
+            category: "ai",
             type: "EDGE-AI · Y TẾ",
             typeEn: "EDGE-AI · HEALTHCARE",
             typeZh: "边缘 AI · 智慧医疗",
@@ -260,18 +267,19 @@ window.TPL.DATA = {
         {
             id: "project-06",
             index: "06",
+            category: "web",
             type: "FULL-STACK · DOANH NGHIỆP",
             typeEn: "FULL-STACK · CORPORATE",
             typeZh: "全栈 · 企业门户",
-            title: "LPK Group & Corporate Web",
-            image: "images/projects/lpk-group.jpg",
-            description: "Chuỗi cổng thông tin doanh nghiệp và trang sự kiện chuẩn SEO cho LPK Group, An Tin Packaging và Tran Gia Workshop.",
-            descriptionEn: "Production corporate web portals and event landing pages delivered for LPK Group, An Tin Packaging, and Tran Gia Workshop.",
-            descriptionZh: "为 LPK Group、An Tin 包装与 Tran Gia 活动交付的高性能 SEO 企业门户与活动着陆页系列。",
+            title: "An Tin Packaging & Corporate Web",
+            image: "images/projects/antin-packaging.jpg",
+            description: "Cổng thông tin giới thiệu sản phẩm & thương hiệu chuẩn SEO cho Bao bì Giấy An Tín, cùng chuỗi web doanh nghiệp LPK Group và Tran Gia.",
+            descriptionEn: "Corporate product showcase & SEO web portal for An Tin Paper Packaging, alongside web portals delivered for LPK Group and Tran Gia Workshop.",
+            descriptionZh: "为安信纸包装（An Tin Packaging）打造的 SEO 企业产品展示门户，及 LPK Group、Tran Gia 企业官网系列。",
             tags: ["HTML5", "CSS3", "Responsive", "SEO"],
-            url: "https://github.com/ndkhanhit/lpk-group-corporate-web",
-            demoUrl: "https://ndkhanhit.github.io/lpk-group-corporate-web/",
-            summaryVi: "Thiết kế và triển khai trọn gói website doanh nghiệp, danh mục sản phẩm và trang sự kiện với tốc độ tải nhanh, tương thích di động và cấu trúc SEO chuẩn.",
+            url: "https://github.com/ndkhanhit/antin-packaging-corporate-web",
+            demoUrl: "https://ndkhanhit.github.io/antin-packaging-corporate-web/",
+            summaryVi: "Thiết kế và triển khai trọn gói website doanh nghiệp, danh mục sản phẩm bao bì và trang sự kiện với tốc độ tải nhanh, tương thích di động và cấu trúc SEO chuẩn.",
             summaryEn: "End-to-end corporate web portals, product showcases, and event landing pages engineered for fast load speed, mobile responsiveness, and SEO.",
             summaryZh: "端到端打造企业官网、产品展示与活动页面，兼顾极速加载、移动端流畅体验与 SEO 规范。"
         }
@@ -343,6 +351,48 @@ window.TPL.DATA = {
         'nav.activities': { vi: '03. Hành trình', en: '03. Career', zh: '03. 历程' },
         'nav.awards': { vi: '04. Chứng chỉ', en: '04. Credentials', zh: '04. 资质' },
         'nav.contact': { vi: '05. Liên hệ', en: '05. Connect', zh: '05. 联系' },
+        'nav.services': { vi: 'Dịch vụ', en: 'Services', zh: '合作服务' },
+
+        'bento.eyebrow': { vi: '01 · Năng lực & Quy trình kỹ thuật', en: '01 · Capabilities & Engineering Pipeline', zh: '01 · 核心能力与工程体系' },
+        'bento.title': { vi: 'Tư duy hệ thống. Triển khai thực chiến.', en: 'Systems Thinking. Production Delivery.', zh: '系统思维，实战落地。' },
+        'bento.pipeKicker': { vi: 'QUY TRÌNH XÂY DỰNG HỆ THỐNG (5 BƯỚC)', en: 'END-TO-END SYSTEM PIPELINE (5 STAGES)', zh: '端到端系统工程流程（5阶段）' },
+
+        'projects.fAll': { vi: 'Tất cả (6)', en: 'All (6)', zh: '全部 (6)' },
+        'projects.fAi': { vi: 'AI & Nghiên cứu', en: 'AI & Research', zh: 'AI 与科研' },
+        'projects.fWeb': { vi: 'Web & Doanh nghiệp', en: 'Web & Portals', zh: '企业与门户' },
+
+        'srv.eyebrow': { vi: '05 · Dịch vụ & Hợp tác', en: '05 · Services & Collaboration', zh: '05 · 专业服务与合作' },
+        'srv.title': { vi: 'Tôi có thể giúp gì cho doanh nghiệp & dự án của bạn?', en: 'How Can I Help Your Business & Team?', zh: '我能为您的企业与项目带来什么价值？' },
+        'srv.subtitle': {
+            vi: 'Kết hợp kỷ luật phần mềm doanh nghiệp từ Endava với tốc độ ứng dụng AI thực tế — tập trung vào kết quả đo lường được.',
+            en: 'Combining enterprise engineering rigor from Endava with agile AI execution — focused on measurable operational outcomes.',
+            zh: '融合 Endava 企业级工程规范与高效 AI 落地能力，专注可衡量的业务成果。'
+        },
+        'srv.s1.tag': { vi: '01 · AI AUTOMATION', en: '01 · AI AUTOMATION', zh: '01 · AI 流程自动化' },
+        'srv.s1.title': { vi: 'Tự động hóa quy trình & AI Workflow', en: 'AI Workflow & Enterprise Automation', zh: 'AI 工作流与企业自动化' },
+        'srv.s1.desc': {
+            vi: 'Xây dựng pipeline tự động hóa tích hợp AI, Microsoft PowerApps, Power Automate, SharePoint & REST APIs giúp giảm thiểu thao tác thủ công và đồng bộ báo cáo thời gian thực.',
+            en: 'Design AI-assisted automation pipelines with PowerApps, Power Automate, SharePoint & REST APIs to eliminate manual bottlenecks and streamline real-time reporting.',
+            zh: '基于 PowerApps、Power Automate、SharePoint 与 REST APIs 打造 AI 自动化流程，消除人工瓶颈并实现实时数据协同。'
+        },
+        'srv.s2.tag': { vi: '02 · FULL-STACK WEB', en: '02 · FULL-STACK WEB', zh: '02 · 全栈网站与门户' },
+        'srv.s2.title': { vi: 'Website Thương hiệu, EdTech & Smart Portal', en: 'Corporate Web, EdTech & Smart Portals', zh: '企业官网、教育科技与智慧门户' },
+        'srv.s2.desc': {
+            vi: 'Phát triển website doanh nghiệp, cổng du lịch thông minh, nền tảng học tập AI chuẩn SEO, đa ngôn ngữ, tối ưu mượt 60fps trên mọi thiết bị di động.',
+            en: 'Build high-converting corporate websites, smart tourism portals, and AI learning platforms engineered for SEO, multilingual reach, and smooth 60fps mobile UX.',
+            zh: '定制高转化企业官网、智慧旅游门户与 AI 学习平台，全面兼顾 SEO、多语言拓展与 60fps 移动端流畅体验。'
+        },
+        'srv.s3.tag': { vi: '03 · APPLIED AI R&D', en: '03 · APPLIED AI R&D', zh: '03 · 应用 AI 研发与咨询' },
+        'srv.s3.title': { vi: 'Tư vấn & Nghiên cứu AI Ứng dụng', en: 'Applied AI Consulting & R&D', zh: '应用 AI 架构咨询与科研合作' },
+        'srv.s3.desc': {
+            vi: 'Tư vấn kiến trúc Edge-AI an toàn, Hybrid GraphRAG, Thị giác máy tính (YOLO11n), Web-GIS cho các dự án chuyển đổi số Y tế, Nông nghiệp và hợp tác nghiên cứu khoa học.',
+            en: 'Architect safety-constrained Edge-AI, Hybrid GraphRAG, Computer Vision (YOLO11n), and Web-GIS solutions for healthcare, agriculture, and joint research.',
+            zh: '提供安全受控边缘 AI、混合 GraphRAG、计算机视觉（YOLO11n）与 Web-GIS 架构咨询，赋能医疗与农业数字化转型。'
+        },
+        'srv.cta': { vi: 'Trao đổi qua Zalo ↗', en: 'Discuss via Zalo ↗', zh: '通过 Zalo 沟通 ↗' },
+        'float.zalo': { vi: 'Nhắn Zalo', en: 'Chat Zalo', zh: 'Zalo 联系' },
+        'float.email': { vi: 'Gửi Email', en: 'Send Email', zh: '发送邮件' },
+        'float.top': { vi: 'Lên đầu trang', en: 'Back to top', zh: '返回顶部' },
 
         'dock.home': { vi: 'Giới thiệu', en: 'About', zh: '简介' },
         'dock.pubs': { vi: 'Nghiên cứu', en: 'Research', zh: '研究' },

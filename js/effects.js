@@ -376,11 +376,41 @@ window.TPL.Effects = (function () {
         }, 3200);
     }
 
+    /* ------------------------------------------------------------------------
+       6. SMOOTH COUNT-UP HERO METRICS
+       ------------------------------------------------------------------------ */
+    function initCountUpMetrics() {
+        const els = document.querySelectorAll('[data-count-to]');
+        if (!els.length || reduceMotion()) return;
+
+        const duration = 1200;
+        const start = performance.now() + 350;
+
+        function step(now) {
+            if (now < start) {
+                requestAnimationFrame(step);
+                return;
+            }
+            const t = Math.min(1, (now - start) / duration);
+            const eased = 1 - Math.pow(1 - t, 3);
+            els.forEach((el) => {
+                const target = parseInt(el.getAttribute('data-count-to'), 10);
+                const prefix = el.getAttribute('data-count-prefix') || '';
+                const suffix = el.getAttribute('data-count-suffix') || '';
+                const current = Math.max(1, Math.round(eased * target));
+                el.textContent = `${prefix}${current}${suffix}`;
+            });
+            if (t < 1) requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+    }
+
     function init() {
         initAmbientNeuralCanvas();
         initTiltGlowCards();
         initGlowingRibbonCursor();
         startHeroRoleRotator();
+        initCountUpMetrics();
     }
 
     return {

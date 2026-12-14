@@ -5028,3 +5028,261 @@ body.theme-light .hero-marquee {
 body.theme-light .site-header {
     background: rgba(246, 244, 238, 0.88) !important;
 }
+
+
+/* ============================================================================
+   10/10 MASTER UPGRADE: BENTO CAPABILITIES, SERVICES, FILTERS, QUICK-CONNECT
+   ============================================================================ */
+.bento-top-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.95fr);
+    gap: 20px;
+}
+
+.bento-pipe-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 14px;
+}
+
+.bento-pipe-item {
+    display: grid;
+    grid-template-columns: 36px minmax(0, 1fr);
+    gap: 14px;
+    align-items: start;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border-hairline);
+}
+
+.bento-pipe-item:last-child {
+    padding-bottom: 0;
+    border-bottom: none;
+}
+
+.bento-pipe-step {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--accent-primary);
+    border: 1px solid var(--border-accent);
+    background: rgba(56, 189, 248, 0.08);
+}
+
+.bento-pipe-title {
+    font-family: var(--font-display);
+    font-size: 0.98rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 2px;
+}
+
+.bento-pipe-desc {
+    font-size: 0.85rem;
+    line-height: 1.5;
+    color: var(--text-secondary);
+}
+
+.bento-edu-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 18px;
+}
+
+.bento-edu-item {
+    padding-left: 16px;
+    border-left: 2px solid var(--border-hairline);
+}
+
+.bento-edu-item.is-current {
+    border-left-color: var(--accent-primary);
+}
+
+.bento-pillars-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+/* Interactive Project Filters */
+.project-filter-bar {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 5px;
+    border-radius: 999px;
+    border: 1px solid var(--border-hairline);
+    background: var(--bg-panel);
+}
+
+.project-filter-btn {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 8px 16px;
+    border-radius: 999px;
+    color: var(--text-secondary);
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.project-filter-btn:hover {
+    color: var(--text-primary);
+}
+
+.project-filter-btn.is-active {
+    background: var(--accent-primary);
+    color: #04101d;
+}
+
+/* Services & Collaboration 3-Card Grid */
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.service-card {
+    display: flex;
+    flex-direction: column;
+    padding: 28px;
+    border-radius: 18px;
+    border-top: 2px solid var(--accent-primary);
+    transition: transform 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
+}
+
+.service-card:nth-child(2) { border-top-color: var(--accent-teal); }
+.service-card:nth-child(3) { border-top-color: var(--accent-secondary); }
+
+.service-card:hover {
+    transform: translateY(-4px);
+    background: var(--bg-panel-hover);
+}
+
+.service-card__tag {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    color: var(--accent-primary);
+    margin-bottom: 12px;
+}
+
+.service-card__title {
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--text-primary);
+    margin-bottom: 12px;
+}
+
+.service-card__desc {
+    font-size: 0.9rem;
+    line-height: 1.65;
+    color: var(--text-secondary);
+    margin-bottom: 22px;
+    flex: 1;
+}
+
+.service-card__cta {
+    align-self: flex-start;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 9px 16px;
+    border-radius: 999px;
+    border: 1px solid var(--border-accent);
+    color: var(--accent-primary);
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.service-card__cta:hover {
+    background: var(--accent-primary);
+    color: #04101d;
+}
+
+/* Floating Quick-Connect Dock (Desktop Only) */
+.floating-quick-connect {
+    position: fixed;
+    right: 22px;
+    bottom: 22px;
+    z-index: 46;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px;
+    border-radius: 999px;
+    border: 1px solid var(--border-accent);
+    background: rgba(8, 18, 36, 0.88);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    box-shadow: 0 14px 36px -10px rgba(0, 0, 0, 0.72);
+}
+
+body.theme-light .floating-quick-connect {
+    background: rgba(255, 255, 255, 0.94);
+    box-shadow: 0 12px 28px -10px rgba(15, 23, 42, 0.18);
+}
+
+.fqc-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-primary);
+    transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+}
+
+.fqc-btn:hover {
+    background: rgba(56, 189, 248, 0.14);
+    color: var(--accent-primary);
+}
+
+.fqc-btn--primary {
+    background: linear-gradient(110deg, #38bdf8, #34d399);
+    color: #04101d;
+}
+
+.fqc-btn--primary:hover {
+    background: linear-gradient(110deg, #67e8f9, #34d399);
+    color: #04101d;
+    transform: translateY(-1px);
+}
+
+.fqc-btn--icon {
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    justify-content: center;
+    border: 1px solid var(--border-hairline);
+}
+
+.fqc-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #04101d;
+}
+
+@media (max-width: 1024px) {
+    .bento-top-grid,
+    .bento-pillars-grid,
+    .services-grid {
+        grid-template-columns: 1fr;
+    }
+    .floating-quick-connect {
+        display: none !important;
+    }
+}

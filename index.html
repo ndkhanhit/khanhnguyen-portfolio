@@ -267,19 +267,19 @@
                         <!-- High-Contrast 4-Metric Impact Bar -->
                         <div class="flagship-metrics" aria-label="Thành tựu nổi bật">
                             <div class="flagship-metric">
-                                <strong>7+</strong>
+                                <strong data-count-to="7" data-count-suffix="+">7+</strong>
                                 <span data-i18n="metric.m1">Năm tại Endava</span>
                             </div>
                             <div class="flagship-metric">
-                                <strong>4 → 12</strong>
+                                <strong data-count-to="12" data-count-prefix="4 → ">4 → 12</strong>
                                 <span data-i18n="metric.m2">Mở rộng đội ngũ</span>
                             </div>
                             <div class="flagship-metric">
-                                <strong>2</strong>
+                                <strong data-count-to="2">2</strong>
                                 <span data-i18n="metric.m3">Bài báo CV-S3 2026</span>
                             </div>
                             <div class="flagship-metric">
-                                <strong>6+</strong>
+                                <strong data-count-to="6" data-count-suffix="+">6+</strong>
                                 <span data-i18n="metric.m4">Dự án &amp; Live Demo</span>
                             </div>
                         </div>
@@ -340,147 +340,73 @@
         </section>
 
         <!-- ================================================================
-             00B — INTERACTIVE 3D STORY JOURNEY (#journey): js/road-intro.js
+             00B — EXECUTIVE BENTO CAPABILITIES, EDUCATION & PIPELINE (#about)
              ================================================================ -->
-        <section id="journey" class="road-intro" aria-label="Hành trình tương tác 3D">
-            <div id="about" class="road-intro__anchor" aria-hidden="true"></div>
-            <div class="road-intro__stage">
-                <canvas class="road-intro__canvas" aria-hidden="true"></canvas>
-                <div class="road-intro__scrim" aria-hidden="true"></div>
-
-                <div class="ri-block ri-center ri-b0" data-ri-from="-1" data-ri-to="0.044">
-                    <h2 class="ri-title ri-title--xl" data-ri-split data-i18n-html="intro.title">Từ dữ liệu đời thực,<br>đến những <em>hệ thống AI hữu ích.</em></h2>
+        <section id="about" class="chapter-section relative px-5 sm:px-10 lg:px-16 py-20 lg:py-24 max-w-[1440px] mx-auto">
+            <div class="grid lg:grid-cols-12 gap-8 items-end mb-12" data-reveal>
+                <div class="lg:col-span-8">
+                    <p class="eyebrow"><span class="eyebrow-line"></span><span data-i18n="bento.eyebrow">01 · Năng lực &amp; Quy trình kỹ thuật</span></p>
+                    <h2 class="chapter-display-title mt-3" data-i18n="bento.title">Tư duy hệ thống. Triển khai thực chiến.</h2>
                 </div>
-
-                <div class="ri-block ri-side ri-b1" data-ri-from="0.07" data-ri-to="0.176">
-                    <p class="ri-kicker" data-ri-item data-i18n="intro.s1.kicker">HỒI QUY TUYẾN TÍNH</p>
-                    <h2 class="ri-title" data-ri-split data-i18n-html="intro.s1.title">Giữa những điểm nhiễu,<br>luôn có một <em>xu hướng.</em></h2>
-                    <p class="ri-desc" data-ri-item data-i18n="intro.s1.desc">Mỗi điểm là một lần thử: một dự án, một lỗi, một bài học. Khớp chúng lại bằng bình phương tối thiểu, đường đi hiện ra rõ ràng và tiếp tục hướng lên.</p>
+                <div class="lg:col-span-4">
+                    <p class="text-sm sm:text-base opacity-80 leading-relaxed" data-i18n-html="about.lead">
+                        Công nghệ tạo ra giá trị bền vững khi phần mềm, quy trình AI, dữ liệu và con người vận hành như một <span class="editorial-serif">hệ thống liền mạch</span>.
+                    </p>
                 </div>
+            </div>
 
-                <div class="ri-block ri-center ri-high ri-b2" data-ri-from="0.216" data-ri-to="0.282">
-                    <h2 class="ri-title" data-ri-split data-i18n-html="intro.s2.title">Mỗi bước đi,<br>con đường lại <em>mở ra phía trước.</em></h2>
-                </div>
+            <!-- Bento Row 1: 5-Stage Pipeline + Education -->
+            <div class="bento-top-grid mb-8">
+                <article data-reveal class="architectural-panel p-7 sm:p-8">
+                    <p class="font-code text-xs uppercase tracking-widest accent-text mb-5" data-i18n="bento.pipeKicker">QUY TRÌNH XÂY DỰNG HỆ THỐNG (5 BƯỚC)</p>
+                    <ol id="bentoPipeline" class="bento-pipe-list"></ol>
+                </article>
 
-                <!-- PAGE · Systems thinking (left) + portrait and name (right) -->
-                <div class="ri-block ri-page" data-ri-from="0.29" data-ri-to="0.414">
-                    <div class="ri-page__split">
-                        <div class="ri-page__copy">
-                            <p class="ri-kicker" data-ri-item data-i18n="intro.about.kicker">GIỚI THIỆU · ENDAVA VIETNAM</p>
-                            <h2 class="ri-heading" data-ri-item data-i18n="about.title">Full-Stack &amp; AI Automation</h2>
-                            <p class="ri-lead" data-ri-item data-i18n-html="about.lead">Công nghệ tạo ra giá trị bền vững khi phần mềm, quy trình AI, dữ liệu và con người vận hành như một <span class="editorial-serif">hệ thống liền mạch</span>.</p>
-                            <p class="ri-body" data-ri-item data-i18n="about.bio">Với hơn 7 năm kinh nghiệm tại Endava Việt Nam, tôi phát triển các pipeline tự động hóa tích hợp AI, giải pháp Microsoft Power Platform và ứng dụng Full-Stack (Python, TypeScript, Java, C#), đồng thời có kinh nghiệm mở rộng đội ngũ từ 4 lên 12 thành viên.</p>
-                            <div class="ri-tags" data-ri-item>
-                                <span>Full-Stack</span><span>AI Automation</span><span>Edge AI</span><span>Power Platform</span><span>CI/CD</span>
-                            </div>
-                        </div>
-                        <figure class="ri-portrait">
-                            <div class="ri-portrait__frame" data-ri-item>
-                                <img src="images/gallery/portrait-main.jpg" alt="Nguyễn Duy Khánh — Software Engineer" class="previewable-img" data-cursor-label="INSPECT"
-                                     onerror="this.parentElement.classList.add('is-missing')" />
-                                <span class="ri-portrait__fallback" aria-hidden="true">DK</span>
-                            </div>
-                            <figcaption>
-                                <span class="ri-portrait__name" data-ri-item data-i18n="hero.name">NGUYỄN DUY KHÁNH</span>
-                                <span class="ri-portrait__role" data-ri-item data-i18n="hero.title">Software Engineer @ Endava | Full-Stack &amp; AI Workflow Automation | Học viên ThS CNTT</span>
-                            </figcaption>
-                        </figure>
-                    </div>
-                </div>
-
-                <!-- PAGE · Education & foundations -->
-                <div class="ri-block ri-page" data-ri-from="0.422" data-ri-to="0.528">
-                    <div class="ri-page__split ri-page__split--even">
-                        <div class="ri-page__copy">
-                            <p class="ri-kicker" data-ri-item data-i18n="about.edu.label">HÀNH TRÌNH HỌC TẬP</p>
-                            <h2 class="ri-heading" data-ri-item data-i18n="about.edu.title">Đào tạo &amp; Nền tảng</h2>
-                            <p class="ri-lead" data-ri-item data-i18n="hero.desc">Làm việc tại TP. Hồ Chí Minh &amp; Đồng bằng sông Cửu Long — kết nối kinh nghiệm kỹ thuật doanh nghiệp tại Endava với nghiên cứu AI ứng dụng tại Đại học An Giang (ĐHQG-HCM).</p>
-                            <div class="ri-tags" data-ri-item>
-                                <span>Python</span><span>TypeScript</span><span>Java / C#</span><span>Power Platform</span><span>GraphRAG</span>
-                            </div>
-                        </div>
-                        <ol class="ri-timeline">
-                            <li class="ri-card" data-ri-item>
-                                <div class="ri-card__bar"><strong data-i18n="about.edu2.time">2015 — 2019</strong></div>
-                                <h3 class="ri-card__title" data-i18n="about.edu2.title">Trường Đại học An Giang — ĐHQG-HCM</h3>
-                                <p class="ri-card__text" data-i18n-html="about.edu2.desc">Cử nhân Công nghệ Thông tin (Chính quy)<br>Tốt nghiệp năm 2019</p>
+                <article data-reveal class="architectural-panel p-7 sm:p-8 flex flex-col justify-between gap-6">
+                    <div>
+                        <p class="font-code text-xs uppercase tracking-widest accent-text mb-5" data-i18n="about.edu.label">HÀNH TRÌNH HỌC TẬP</p>
+                        <ol class="bento-edu-list">
+                            <li class="bento-edu-item is-current">
+                                <span class="font-code text-xs accent-text font-bold" data-i18n="about.edu1.time">2025 — 2027</span>
+                                <h3 class="text-lg font-bold font-display mt-1" data-i18n="about.edu1.title">Trường Đại học An Giang — ĐHQG-HCM</h3>
+                                <p class="text-sm opacity-80 mt-1 leading-relaxed" data-i18n-html="about.edu1.desc">Thạc sĩ Công nghệ Thông tin (Đang theo học)<br><strong class="accent-highlight">Hướng nghiên cứu: Edge-AI, Thị giác máy tính &amp; Web-GIS</strong></p>
                             </li>
-                            <li class="ri-card is-current" data-ri-item>
-                                <div class="ri-card__bar"><strong data-i18n="about.edu1.time">2025 — 2027</strong></div>
-                                <h3 class="ri-card__title" data-i18n="about.edu1.title">Trường Đại học An Giang — ĐHQG-HCM</h3>
-                                <p class="ri-card__text" data-i18n-html="about.edu1.desc">Thạc sĩ Công nghệ Thông tin (Đang theo học)<br><strong class="accent-highlight">Hướng nghiên cứu: Edge-AI, Thị giác máy tính &amp; Web-GIS</strong></p>
+                            <li class="bento-edu-item">
+                                <span class="font-code text-xs opacity-70 font-bold" data-i18n="about.edu2.time">2015 — 2019</span>
+                                <h3 class="text-lg font-bold font-display mt-1" data-i18n="about.edu2.title">Trường Đại học An Giang — ĐHQG-HCM</h3>
+                                <p class="text-sm opacity-80 mt-1 leading-relaxed" data-i18n-html="about.edu2.desc">Cử nhân Công nghệ Thông tin (Chính quy)<br>Tốt nghiệp năm 2019</p>
                             </li>
                         </ol>
                     </div>
-                </div>
+                    <p class="text-xs sm:text-sm opacity-75 leading-relaxed pt-4 border-t border-current/15" data-i18n="about.bio">
+                        Với hơn 7 năm kinh nghiệm tại Endava Việt Nam, tôi phát triển các pipeline tự động hóa tích hợp AI, giải pháp Microsoft Power Platform và ứng dụng Full-Stack (Python, TypeScript, Java, C#), đồng thời có kinh nghiệm mở rộng đội ngũ từ 4 lên 12 thành viên.
+                    </p>
+                </article>
+            </div>
 
-                <!-- PAGE · 5-stage system loop as a signal-flow line (nodes rendered from TPL.DATA.systemPipeline) -->
-                <div class="ri-block ri-page ri-page--flow" data-ri-from="0.537" data-ri-to="0.642">
-                    <header class="ri-page__head">
-                        <h2 class="ri-heading ri-heading--flow" data-ri-item>DATA → RETRIEVE → REASON → DEPLOY</h2>
-                    </header>
-                    <div class="ri-flow">
-                        <div class="ri-flow__track" aria-hidden="true">
-                            <span class="ri-flow__fill" data-ri-item="line"><span class="ri-flow__pulse"></span></span>
-                        </div>
-                        <ol class="ri-flow__nodes" data-ri-pipeline></ol>
-                    </div>
-                </div>
-
-                <!-- PAGE · 3 technical pillars -->
-                <div class="ri-block ri-page" data-ri-from="0.651" data-ri-to="0.748">
-                    <header class="ri-page__head">
-                        <h2 class="ri-heading" data-ri-item data-i18n="skills.title">Năng lực kỹ thuật</h2>
-                    </header>
-                    <div class="ri-pillars">
-                        <article class="ri-card" data-ri-item>
-                            <div class="ri-viz" data-skill-viz="algo" aria-hidden="true"></div>
-                            <div class="ri-card__bar"><span data-i18n="skills.g1.sub">Ngôn ngữ &amp; Kiến trúc</span></div>
-                            <h3 class="ri-card__title" data-i18n="skills.g1.title">Lập trình Full-Stack</h3>
-                            <p class="ri-card__text" data-i18n="skills.g1.desc">Phát triển hệ thống Backend, Frontend và REST API ổn định với Python, TypeScript, Java, C#, C++ trên môi trường Linux, Git và CI/CD.</p>
-                            <div class="ri-tags ri-tags--sm"><span>Python</span><span>TypeScript</span><span>Java</span><span>C#</span><span>C++</span></div>
-                        </article>
-                        <article class="ri-card" data-ri-item>
-                            <div class="ri-viz" data-skill-viz="mlp" aria-hidden="true"></div>
-                            <div class="ri-card__bar"><span data-i18n="skills.g2.sub">Pipeline AI &amp; Power Platform</span></div>
-                            <h3 class="ri-card__title" data-i18n="skills.g2.title">AI &amp; Tự động hóa quy trình</h3>
-                            <p class="ri-card__text" data-i18n="skills.g2.desc">Xây dựng pipeline tự động hóa tích hợp AI, Edge-AI, Hybrid GraphRAG, YOLO11n cùng hệ sinh thái PowerApps, Power Automate và Microsoft 365.</p>
-                            <div class="ri-tags ri-tags--sm"><span>Power Automate</span><span>PowerApps</span><span>Edge-AI</span><span>GraphRAG</span><span>YOLO11n</span></div>
-                        </article>
-                        <article class="ri-card" data-ri-item>
-                            <div class="ri-viz" data-skill-viz="pid" aria-hidden="true"></div>
-                            <div class="ri-card__bar"><span data-i18n="skills.g3.sub">QA · Scrum · Mở rộng đội ngũ</span></div>
-                            <h3 class="ri-card__title" data-i18n="skills.g3.title">Kiểm thử, Vận hành &amp; Lãnh đạo</h3>
-                            <p class="ri-card__text" data-i18n="skills.g3.desc">Kiểm thử tự động (JCAT/E2E), Argo Workflow, Jira, thực hành Scrum Master chuyên nghiệp, xây dựng onboarding và điều phối liên chức năng.</p>
-                            <div class="ri-tags ri-tags--sm"><span>CI/CD</span><span>Test Auto</span><span>Linux</span><span>Scrum PSM</span><span>Jira</span></div>
-                        </article>
-                    </div>
-                </div>
-
-                <div class="ri-block ri-center ri-b5" data-ri-from="0.765" data-ri-to="0.87">
-                    <h2 class="ri-title ri-title--xl" data-ri-split data-i18n-html="intro.s5.title">Hệ thống tiếp theo bắt đầu<br>từ một <em>cuộc trò chuyện mới.</em></h2>
-                    <div class="ri-actions" data-ri-item>
-                        <a href="#projects" class="btn-cinematic-primary magnetic-el" data-cursor-label="EXPLORE">
-                            <span data-i18n="hero.btnProjects">Khám phá dự án</span>
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-                        </a>
-                        <a href="#contact" class="btn-cinematic-outline magnetic-el" data-cursor-label="CONNECT">
-                            <span data-i18n="hero.btnContact">Liên hệ hợp tác</span>
-                        </a>
-                    </div>
-                </div>
-
-                <div class="ri-block ri-center ri-b6" data-ri-from="0.905" data-ri-to="0.99">
-                    <p class="ri-kicker" data-ri-item data-i18n="intro.s6.kicker">01 · NGHIÊN CỨU</p>
-                    <h2 class="ri-title ri-title--xl" data-ri-split data-i18n-html="intro.s6.title">AI có cơ sở.<br><em>Hệ thống lấy con người làm trung tâm.</em></h2>
-                </div>
-
-                <div class="ri-block ri-scroll-hint" data-ri-from="-1" data-ri-to="0.035" aria-hidden="true">
-                    <span data-i18n="intro.scroll">CUỘN ĐỂ BẮT ĐẦU</span>
-                    <span class="ri-scroll-line"><span></span></span>
-                </div>
-
-                <a href="#publications" class="ri-skip" data-i18n="intro.skip">BỎ QUA ↓</a>
+            <!-- Bento Row 2: 3 Technical Pillars with Live Animated SVG Visuals -->
+            <div class="bento-pillars-grid">
+                <article data-reveal class="architectural-panel p-6 sm:p-7 flex flex-col">
+                    <div class="ri-viz mb-4" data-skill-viz="algo" aria-hidden="true"></div>
+                    <span class="font-code text-[11px] uppercase tracking-wider accent-text" data-i18n="skills.g1.sub">Ngôn ngữ &amp; Kiến trúc</span>
+                    <h3 class="text-lg font-bold font-display mt-1 mb-2" data-i18n="skills.g1.title">Lập trình Full-Stack</h3>
+                    <p class="text-sm opacity-80 leading-relaxed mb-4" data-i18n="skills.g1.desc">Phát triển hệ thống Backend, Frontend và REST API ổn định với Python, TypeScript, Java, C#, C++ trên môi trường Linux, Git và CI/CD.</p>
+                    <div class="ri-tags ri-tags--sm mt-auto"><span>Python</span><span>TypeScript</span><span>Java</span><span>C#</span><span>C++</span></div>
+                </article>
+                <article data-reveal class="architectural-panel p-6 sm:p-7 flex flex-col">
+                    <div class="ri-viz mb-4" data-skill-viz="mlp" aria-hidden="true"></div>
+                    <span class="font-code text-[11px] uppercase tracking-wider accent-text" data-i18n="skills.g2.sub">Pipeline AI &amp; Power Platform</span>
+                    <h3 class="text-lg font-bold font-display mt-1 mb-2" data-i18n="skills.g2.title">AI &amp; Tự động hóa quy trình</h3>
+                    <p class="text-sm opacity-80 leading-relaxed mb-4" data-i18n="skills.g2.desc">Xây dựng pipeline tự động hóa tích hợp AI, Edge-AI, Hybrid GraphRAG, YOLO11n cùng hệ sinh thái PowerApps, Power Automate và Microsoft 365.</p>
+                    <div class="ri-tags ri-tags--sm mt-auto"><span>Power Automate</span><span>PowerApps</span><span>Edge-AI</span><span>GraphRAG</span><span>YOLO11n</span></div>
+                </article>
+                <article data-reveal class="architectural-panel p-6 sm:p-7 flex flex-col">
+                    <div class="ri-viz mb-4" data-skill-viz="pid" aria-hidden="true"></div>
+                    <span class="font-code text-[11px] uppercase tracking-wider accent-text" data-i18n="skills.g3.sub">QA · Scrum · Mở rộng đội ngũ</span>
+                    <h3 class="text-lg font-bold font-display mt-1 mb-2" data-i18n="skills.g3.title">Kiểm thử, Vận hành &amp; Lãnh đạo</h3>
+                    <p class="text-sm opacity-80 leading-relaxed mb-4" data-i18n="skills.g3.desc">Kiểm thử tự động (JCAT/E2E), Argo Workflow, Jira, thực hành Scrum Master chuyên nghiệp, xây dựng onboarding và điều phối liên chức năng.</p>
+                    <div class="ri-tags ri-tags--sm mt-auto"><span>CI/CD</span><span>Test Auto</span><span>Linux</span><span>Scrum PSM</span><span>Jira</span></div>
+                </article>
             </div>
         </section>
 
@@ -607,9 +533,6 @@
             </div>
         </section>
 
-        <!-- Fly-through gap: the camera passes a gate here (js/after-space.js) -->
-        <div class="warp-gap" aria-hidden="true"></div>
-
         <!-- ================================================================
              02 — PROJECTS (#projects)
              ================================================================ -->
@@ -632,6 +555,13 @@
                 </div>
             </div>
 
+            <!-- Interactive Project Category Filter Bar -->
+            <div id="projectFilterBar" class="project-filter-bar mb-8" role="group" aria-label="Lọc dự án" data-reveal>
+                <button type="button" class="project-filter-btn is-active" data-filter="all" data-i18n="projects.fAll">Tất cả (6)</button>
+                <button type="button" class="project-filter-btn" data-filter="ai" data-i18n="projects.fAi">AI &amp; Nghiên cứu</button>
+                <button type="button" class="project-filter-btn" data-filter="web" data-i18n="projects.fWeb">Web &amp; Doanh nghiệp</button>
+            </div>
+
             <!-- 6 project cards (rendered by js/chapters.js from TPL.DATA.projects) -->
             <div id="projectGrid" class="project-grid"></div>
 
@@ -639,16 +569,13 @@
             <div class="more-demos-bar mt-8" data-reveal>
                 <span class="font-code text-xs uppercase tracking-wider opacity-70" data-i18n="projects.moreLabel">Thêm Demo &amp; Kho mã nguồn:</span>
                 <div class="more-demos-links">
-                    <a href="https://ndkhanhit.github.io/antin-packaging-corporate-web/" target="_blank" rel="noopener noreferrer" class="more-demo-pill" data-cursor-label="DEMO ↗">An Tin Packaging ↗</a>
+                    <a href="https://ndkhanhit.github.io/lpk-group-corporate-web/" target="_blank" rel="noopener noreferrer" class="more-demo-pill" data-cursor-label="DEMO ↗">LPK Group ↗</a>
                     <a href="https://ndkhanhit.github.io/trangia-workshop-web/" target="_blank" rel="noopener noreferrer" class="more-demo-pill" data-cursor-label="DEMO ↗">Tran Gia Workshop ↗</a>
                     <a href="https://github.com/ndkhanhit/mekong-smart-travel" target="_blank" rel="noopener noreferrer" class="more-demo-pill" data-cursor-label="GITHUB ↗">Mekong Smart Travel ↗</a>
-                    <a href="https://github.com/ndkhanhit?tab=repositories" target="_blank" rel="noopener noreferrer" class="more-demo-pill" data-cursor-label="GITHUB ↗">All Repositories (10) ↗</a>
+                    <a href="https://github.com/ndkhanhit?tab=repositories" target="_blank" rel="noopener noreferrer" class="more-demo-pill" data-cursor-label="GITHUB ↗">All Repositories ↗</a>
                 </div>
             </div>
         </section>
-
-        <!-- Fly-through gap: the camera passes a gate here (js/after-space.js) -->
-        <div class="warp-gap" aria-hidden="true"></div>
 
         <!-- ================================================================
              03 — EXPERIENCE / MILESTONES (#activities)
@@ -764,9 +691,6 @@
             </div>
         </section>
 
-        <!-- Fly-through gap: the camera passes a gate here (js/after-space.js) -->
-        <div class="warp-gap" aria-hidden="true"></div>
-
         <!-- ================================================================
              04 — ACHIEVEMENTS (#awards), laid out as two rows
              ================================================================ -->
@@ -860,8 +784,43 @@
             </div>
         </section>
 
-        <!-- Fly-through gap: the camera passes a gate here (js/after-space.js) -->
-        <div class="warp-gap" aria-hidden="true"></div>
+        <!-- ================================================================
+             05A — SERVICES & COLLABORATION (#services)
+             ================================================================ -->
+        <section id="services" class="chapter-section relative px-5 sm:px-10 lg:px-16 py-20 lg:py-24 max-w-[1440px] mx-auto">
+            <div class="grid lg:grid-cols-12 gap-8 items-end mb-12" data-reveal>
+                <div class="lg:col-span-7">
+                    <p class="eyebrow"><span class="eyebrow-line"></span><span data-i18n="srv.eyebrow">05 · Dịch vụ &amp; Hợp tác</span></p>
+                    <h2 class="chapter-display-title mt-3" data-i18n="srv.title">Tôi có thể giúp gì cho doanh nghiệp &amp; dự án của bạn?</h2>
+                </div>
+                <div class="lg:col-span-5">
+                    <p class="text-sm sm:text-base opacity-80 leading-relaxed" data-i18n="srv.subtitle">
+                        Kết hợp kỷ luật phần mềm doanh nghiệp từ Endava với tốc độ ứng dụng AI thực tế — tập trung vào kết quả đo lường được.
+                    </p>
+                </div>
+            </div>
+
+            <div class="services-grid">
+                <article data-reveal class="service-card architectural-panel">
+                    <span class="service-card__tag" data-i18n="srv.s1.tag">01 · AI AUTOMATION</span>
+                    <h3 class="service-card__title" data-i18n="srv.s1.title">Tự động hóa quy trình &amp; AI Workflow</h3>
+                    <p class="service-card__desc" data-i18n="srv.s1.desc">Xây dựng pipeline tự động hóa tích hợp AI, Microsoft PowerApps, Power Automate, SharePoint &amp; REST APIs giúp giảm thiểu thao tác thủ công và đồng bộ báo cáo thời gian thực.</p>
+                    <a href="https://zalo.me/0857484886" target="_blank" rel="noopener noreferrer" class="service-card__cta" data-i18n="srv.cta" data-cursor-label="ZALO ↗">Trao đổi qua Zalo ↗</a>
+                </article>
+                <article data-reveal class="service-card architectural-panel">
+                    <span class="service-card__tag" data-i18n="srv.s2.tag">02 · FULL-STACK WEB</span>
+                    <h3 class="service-card__title" data-i18n="srv.s2.title">Website Thương hiệu, EdTech &amp; Smart Portal</h3>
+                    <p class="service-card__desc" data-i18n="srv.s2.desc">Phát triển website doanh nghiệp, cổng du lịch thông minh, nền tảng học tập AI chuẩn SEO, đa ngôn ngữ, tối ưu mượt 60fps trên mọi thiết bị di động.</p>
+                    <a href="https://zalo.me/0857484886" target="_blank" rel="noopener noreferrer" class="service-card__cta" data-i18n="srv.cta" data-cursor-label="ZALO ↗">Trao đổi qua Zalo ↗</a>
+                </article>
+                <article data-reveal class="service-card architectural-panel">
+                    <span class="service-card__tag" data-i18n="srv.s3.tag">03 · APPLIED AI R&amp;D</span>
+                    <h3 class="service-card__title" data-i18n="srv.s3.title">Tư vấn &amp; Nghiên cứu AI Ứng dụng</h3>
+                    <p class="service-card__desc" data-i18n="srv.s3.desc">Tư vấn kiến trúc Edge-AI an toàn, Hybrid GraphRAG, Thị giác máy tính (YOLO11n), Web-GIS cho các dự án chuyển đổi số Y tế, Nông nghiệp và hợp tác nghiên cứu khoa học.</p>
+                    <a href="https://zalo.me/0857484886" target="_blank" rel="noopener noreferrer" class="service-card__cta" data-i18n="srv.cta" data-cursor-label="ZALO ↗">Trao đổi qua Zalo ↗</a>
+                </article>
+            </div>
+        </section>
 
         <!-- ================================================================
              05 — CONTACT (#contact)
@@ -1061,13 +1020,25 @@
     </nav>
 
     <!-- ====================================================================
+         FLOATING QUICK-CONNECT DOCK (DESKTOP BOTTOM-RIGHT)
+         ==================================================================== -->
+    <aside class="floating-quick-connect" aria-label="Liên hệ nhanh">
+        <a href="https://zalo.me/0857484886" target="_blank" rel="noopener noreferrer" class="fqc-btn fqc-btn--primary" data-cursor-label="ZALO ↗">
+            <span class="fqc-dot" aria-hidden="true"></span>
+            <span data-i18n="float.zalo">Nhắn Zalo</span>
+        </a>
+        <a href="mailto:ndkhanh484886@gmail.com" class="fqc-btn" data-cursor-label="EMAIL ↗">
+            <span data-i18n="float.email">Gửi Email</span>
+        </a>
+        <a href="#home" class="fqc-btn fqc-btn--icon" aria-label="Lên đầu trang" title="Lên đầu trang" data-cursor-label="TOP ↑">↑</a>
+    </aside>
+
+    <!-- ====================================================================
          MODULAR APPLICATION ARCHITECTURE
          ==================================================================== -->
     <script src="js/data.js"></script>
     <script src="js/chapters.js"></script>
-    <script src="js/road-intro.js"></script>
     <script src="js/skill-viz.js"></script>
-    <script src="js/after-space.js"></script>
     <script src="js/effects.js"></script>
     <script src="js/main.js"></script>
 </body>

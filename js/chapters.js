@@ -23,10 +23,32 @@ window.TPL.Chapters = (function () {
         window.scrollTo({ top, behavior: 'smooth' });
     }
 
+    let currentProjectFilter = 'all';
+
     function renderDynamicContent(lang = 'vi') {
-        renderProjectCards(lang);
+        renderBentoPipeline(lang);
+        renderProjectCards(lang, currentProjectFilter);
         renderAchievements(lang);
         observeReveals();
+    }
+
+    function renderBentoPipeline(lang) {
+        const host = document.getElementById('bentoPipeline');
+        const stages = window.TPL.DATA ? window.TPL.DATA.systemPipeline : [];
+        if (!host || !stages.length) return;
+
+        host.innerHTML = stages.map(st => {
+            const title = lang === 'en' ? st.titleEn : (lang === 'zh' ? (st.titleZh || st.titleEn) : st.titleVi);
+            const desc = lang === 'en' ? st.descEn : (lang === 'zh' ? (st.descZh || st.descEn) : st.descVi);
+            return `
+            <li class="bento-pipe-item">
+                <span class="bento-pipe-step">${st.step}</span>
+                <div>
+                    <h4 class="bento-pipe-title">${title}</h4>
+                    <p class="bento-pipe-desc">${desc}</p>
+                </div>
+            </li>`;
+        }).join('');
     }
 
     function pickLang(obj, baseKey, lang) {
@@ -35,15 +57,18 @@ window.TPL.Chapters = (function () {
         return obj[`${baseKey}Vi`] || obj[baseKey] || '';
     }
 
-    function renderProjectCards(lang) {
+    function renderProjectCards(lang, filter = 'all') {
         const grid = document.getElementById('projectGrid');
-        const projects = window.TPL.DATA ? window.TPL.DATA.projects : [];
-        if (!grid || !projects.length) return;
+        const allProjects = window.TPL.DATA ? window.TPL.DATA.projects : [];
+        if (!grid || !allProjects.length) return;
+        const projects = filter === 'all'
+            ? allProjects.map((p, idx) => ({ p, idx }))
+            : allProjects.map((p, idx) => ({ p, idx })).filter(item => item.p.category === filter);
 
         const readLabel = lang === 'en' ? 'Read Overview' : (lang === 'zh' ? '查看详情' : 'Xem chi tiết');
         const gitLabel = lang === 'en' ? 'Open on GitHub' : (lang === 'zh' ? '在 GitHub 打开' : 'Mở trên GitHub');
         const demoLabel = lang === 'en' ? 'Live Demo' : (lang === 'zh' ? '在线演示' : 'Xem Demo');
-        grid.innerHTML = projects.map((project, idx) => {
+        grid.innerHTML = projects.map(({ p: project, idx }) => {
             const typeText = pickLang(project, 'type', lang);
             const descText = pickLang(project, 'description', lang);
             const tagsHtml = project.tags.map(t => `<span>${t}</span>`).join('');
@@ -330,9 +355,25 @@ window.TPL.Chapters = (function () {
         });
     }
 
+    function bindProjectFilters() {
+        const bar = document.getElementById('projectFilterBar');
+        if (!bar) return;
+        bar.addEventListener('click', (e) => {
+            const btn = e.target.closest('[data-filter]');
+            if (!btn) return;
+            const filter = btn.getAttribute('data-filter') || 'all';
+            currentProjectFilter = filter;
+            bar.querySelectorAll('[data-filter]').forEach(b => b.classList.toggle('is-active', b === btn));
+            const lang = document.documentElement.dataset.lang || 'vi';
+            renderProjectCards(lang, filter);
+            observeReveals();
+        });
+    }
+
     function init(initialLang = 'vi') {
         initViewportAnimationGate();
         renderDynamicContent(initialLang);
+        bindProjectFilters();
         bindReadmeViewer();
     }
 
