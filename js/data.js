@@ -351,6 +351,7 @@ window.TPL.DATA = {
         'nav.activities': { vi: '03. Hành trình', en: '03. Career', zh: '03. 历程' },
         'nav.awards': { vi: '04. Chứng chỉ', en: '04. Credentials', zh: '04. 资质' },
         'nav.contact': { vi: '05. Liên hệ', en: '05. Connect', zh: '05. 联系' },
+        'nav.tools': { vi: '🎓 Góc Sinh viên', en: '🎓 Student Hub', zh: '🎓 学生工具' },
         'nav.services': { vi: 'Dịch vụ', en: 'Services', zh: '合作服务' },
 
         'bento.eyebrow': { vi: '01 · Năng lực & Quy trình kỹ thuật', en: '01 · Capabilities & Engineering Pipeline', zh: '01 · 核心能力与工程体系' },

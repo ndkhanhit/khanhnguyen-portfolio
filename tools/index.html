@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="vi" data-lang="vi">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#06080d" />
+    <meta name="description" content="Góc Sinh viên miễn phí tại duykhanh.cv/tools — Tính GPA & dự báo xếp loại tốt nghiệp đại học, trắc nghiệm gợi ý nghề nghiệp & lộ trình ra trường, luyện tiếng Anh phỏng vấn có phát âm, và Chatbot trợ lý sinh viên." />
+    <meta name="keywords" content="tính điểm GPA đại học, dự báo xếp loại tốt nghiệp, lộ trình sinh viên CNTT, tiếng Anh phỏng vấn IT, chatbot sinh viên, duykhanh.cv" />
+    <link rel="canonical" href="https://duykhanh.cv/tools/" />
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23080d18'/%3E%3Crect x='2' y='2' width='60' height='60' rx='12' fill='none' stroke='%2338bdf8' stroke-width='3'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='system-ui,sans-serif' font-weight='800' font-size='26' fill='%2338bdf8'%3EDK%3C/text%3E%3C/svg%3E" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://duykhanh.cv/tools/" />
+    <meta property="og:title" content="Student Hub — Bộ công cụ miễn phí cho Sinh viên | duykhanh.cv" />
+    <meta property="og:description" content="Tính GPA & dự báo xếp loại tốt nghiệp, gợi ý nghề nghiệp & lộ trình ra trường, luyện tiếng Anh công sở có phát âm và Chatbot trợ lý sinh viên 100% miễn phí." />
+    <meta property="og:image" content="https://duykhanh.cv/images/gallery/portrait-main.jpg" />
+
+    <title>Student Hub — Công cụ miễn phí cho Sinh viên | duykhanh.cv</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="tools.css?v=20261214a" />
+</head>
+<body class="theme-dark">
+    <div class="hub-bg" aria-hidden="true">
+        <div class="hub-aurora"></div>
+        <div class="hub-grid"></div>
+    </div>
+
+    <!-- Top Header -->
+    <header class="hub-header">
+        <div class="hub-header__inner">
+            <div class="hub-brand-wrap">
+                <a href="../" class="hub-back-link" data-i18n="nav.back">← duykhanh.cv</a>
+                <span class="hub-divider" aria-hidden="true">/</span>
+                <span class="hub-brand-title" data-i18n="nav.hub">Student Hub</span>
+            </div>
+
+            <div class="hub-controls">
+                <div class="lang-switch" role="group" aria-label="Language">
+                    <button type="button" class="lang-btn is-active" data-lang="vi">VI</button>
+                    <button type="button" class="lang-btn" data-lang="en">EN</button>
+                    <button type="button" class="lang-btn" data-lang="zh">中文</button>
+                </div>
+                <button id="themeToggle" type="button" class="icon-btn" aria-label="Toggle Theme" title="Sáng / Tối">🌙</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="hub-main">
+        <!-- Hero Banner -->
+        <section class="hub-hero">
+            <div class="hub-pill">
+                <span class="hub-pill__dot" aria-hidden="true"></span>
+                <span data-i18n="hero.badge">100% MIỄN PHÍ · KHÔNG CẦN ĐĂNG NHẬP · CHẠY NGAY TRÊN TRÌNH DUYỆT</span>
+            </div>
+            <h1 class="hub-hero__title" data-i18n-html="hero.title">Góc Sinh viên &amp; <em>Bộ công cụ Thực chiến</em></h1>
+            <p class="hub-hero__desc" data-i18n="hero.desc">
+                Được xây dựng bởi Nguyễn Duy Khánh (Endava · ĐH An Giang) giúp sinh viên tính điểm tốt nghiệp, chọn đúng hướng đi nghề nghiệp, luyện tiếng Anh công sở và hỏi đáp lộ trình hoàn toàn miễn phí.
+            </p>
+
+            <!-- 4 Tool Tabs -->
+            <nav class="hub-tabs" role="tablist" aria-label="Chọn công cụ sinh viên">
+                <button type="button" class="hub-tab is-active" role="tab" aria-selected="true" data-tab="gpa">
+                    <span class="hub-tab__icon">🎓</span>
+                    <span data-i18n="tab.gpa">Tính GPA &amp; Dự báo</span>
+                </button>
+                <button type="button" class="hub-tab" role="tab" aria-selected="false" data-tab="career">
+                    <span class="hub-tab__icon">🧭</span>
+                    <span data-i18n="tab.career">Gợi ý Nghề &amp; Lộ trình</span>
+                </button>
+                <button type="button" class="hub-tab" role="tab" aria-selected="false" data-tab="english">
+                    <span class="hub-tab__icon">🗣️</span>
+                    <span data-i18n="tab.english">Tiếng Anh Công sở</span>
+                </button>
+                <button type="button" class="hub-tab" role="tab" aria-selected="false" data-tab="chat">
+                    <span class="hub-tab__icon">🤖</span>
+                    <span data-i18n="tab.chat">Chatbot Sinh viên</span>
+                </button>
+            </nav>
+        </section>
+
+        <!-- ============================================================
+             TOOL 01: GPA CALCULATOR & GRADUATION FORECAST
+             ============================================================ -->
+        <section id="panel-gpa" class="tool-panel is-active" role="tabpanel">
+            <div class="gpa-grid">
+                <!-- Left: Inputs -->
+                <div class="glass-card">
+                    <div class="card-head">
+                        <span class="card-kicker" data-i18n="gpa.kicker">01 · DỰ BÁO XẾP LOẠI TỐT NGHIỆP (HỆ 4.0)</span>
+                        <h2 class="card-title" data-i18n="gpa.title">Tính GPA &amp; Mục tiêu các kỳ còn lại</h2>
+                    </div>
+
+                    <div class="form-grid">
+                        <label class="field">
+                            <span data-i18n="gpa.currentLabel">GPA tích lũy hiện tại (hệ 4.0)</span>
+                            <input id="gpaCurrent" type="number" min="0" max="4" step="0.01" value="3.05" />
+                        </label>
+                        <label class="field">
+                            <span data-i18n="gpa.doneCreditsLabel">Số tín chỉ đã tích lũy</span>
+                            <input id="gpaDoneCredits" type="number" min="0" max="220" step="1" value="85" />
+                        </label>
+                        <label class="field">
+                            <span data-i18n="gpa.totalCreditsLabel">Tổng tín chỉ toàn khóa</span>
+                            <input id="gpaTotalCredits" type="number" min="30" max="250" step="1" value="130" />
+                        </label>
+                        <label class="field">
+                            <span data-i18n="gpa.targetLabel">Mục tiêu xếp loại tốt nghiệp</span>
+                            <select id="gpaTargetRank">
+                                <option value="3.6" data-i18n="gpa.rank.xs">Xuất sắc (≥ 3.60)</option>
+                                <option value="3.2" selected data-i18n="gpa.rank.gioi">Giỏi (≥ 3.20)</option>
+                                <option value="2.5" data-i18n="gpa.rank.kha">Khá (≥ 2.50)</option>
+                                <option value="2.0" data-i18n="gpa.rank.tb">Trung bình (≥ 2.00)</option>
+                            </select>
+                        </label>
+                    </div>
+
+                    <!-- Optional planned courses simulator -->
+                    <div class="course-sim">
+                        <div class="course-sim__head">
+                            <span class="card-kicker" data-i18n="gpa.simTitle">MÔ PHỎNG THÊM MÔN HỌC KỲ TỚI (TÙY CHỌN)</span>
+                            <button id="addCourseBtn" type="button" class="btn-sm" data-i18n="gpa.addCourse">+ Thêm môn</button>
+                        </div>
+                        <div id="courseList" class="course-list"></div>
+                    </div>
+                </div>
+
+                <!-- Right: Live Forecast Output -->
+                <div class="glass-card glass-card--accent">
+                    <span class="card-kicker" data-i18n="gpa.resultKicker">KẾT QUẢ PHÂN TÍCH &amp; DỰ BÁO</span>
+                    <div class="gpa-score-row">
+                        <div>
+                            <span class="gpa-score-label" data-i18n="gpa.projectedLabel">GPA dự kiến</span>
+                            <div id="gpaProjectedVal" class="gpa-score-big">3.05</div>
+                        </div>
+                        <div id="gpaRankBadge" class="rank-badge">Khá</div>
+                    </div>
+
+                    <!-- Scale 0 -> 4.0 -->
+                    <div class="gpa-meter">
+                        <div class="gpa-meter__track">
+                            <div id="gpaMeterFill" class="gpa-meter__fill" style="width: 76%"></div>
+                        </div>
+                        <div class="gpa-meter__ticks">
+                            <span>0.0</span><span>2.0 TB</span><span>2.5 Khá</span><span>3.2 Giỏi</span><span>3.6 XS</span>
+                        </div>
+                    </div>
+
+                    <div id="gpaForecastBox" class="forecast-box"></div>
+
+                    <div class="gpa-actions">
+                        <button id="copyGpaBtn" type="button" class="btn-primary" data-i18n="gpa.copyBtn">Sao chép kết quả &amp; chia sẻ</button>
+                        <button id="resetGpaBtn" type="button" class="btn-ghost" data-i18n="gpa.resetBtn">Đặt lại</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================
+             TOOL 02: 60s CAREER QUIZ & ROADMAP GENERATOR
+             ============================================================ -->
+        <section id="panel-career" class="tool-panel" role="tabpanel">
+            <div class="glass-card">
+                <div class="card-head">
+                    <span class="card-kicker" data-i18n="career.kicker">02 · TRẮC NGHIỆM 60 GIÂY · ĐỊNH HƯỚNG SAU RA TRƯỜNG</span>
+                    <h2 class="card-title" data-i18n="career.title">Khám phá ngành nghề phù hợp &amp; Lộ trình 12 tháng</h2>
+                    <p class="card-sub" data-i18n="career.sub">Chọn phương án gần với bạn nhất ở cả 6 câu hỏi bên dưới để nhận gợi ý vị trí công việc, kỹ năng cần học và dự án mẫu đưa vào CV.</p>
+                </div>
+
+                <div id="careerQuizContainer" class="quiz-list"></div>
+
+                <div class="quiz-actions">
+                    <button id="calcCareerBtn" type="button" class="btn-primary" data-i18n="career.submit">Xem kết quả &amp; Lộ trình phù hợp →</button>
+                    <button id="resetCareerBtn" type="button" class="btn-ghost" data-i18n="career.reset">Làm lại</button>
+                </div>
+
+                <div id="careerResultBox" class="career-result hidden"></div>
+            </div>
+        </section>
+
+        <!-- ============================================================
+             TOOL 03: PRACTICAL WORK & INTERVIEW ENGLISH BOOSTER
+             ============================================================ -->
+        <section id="panel-english" class="tool-panel" role="tabpanel">
+            <div class="glass-card">
+                <div class="eng-top-row">
+                    <div>
+                        <span class="card-kicker" data-i18n="eng.kicker">03 · TIẾNG ANH THỰC CHIẾN · PHÁT ÂM CHUẨN MIỄN PHÍ</span>
+                        <h2 class="card-title" data-i18n="eng.title">Mẫu câu Phỏng vấn, Email &amp; Công sở cho Sinh viên</h2>
+                    </div>
+                    <a href="https://mekong-english-aii.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn-primary" data-i18n="eng.mekongCta">
+                        Mở MEKONG English AI ↗
+                    </a>
+                </div>
+
+                <div id="engCategoryBar" class="chip-bar" role="group">
+                    <button type="button" class="chip-btn is-active" data-cat="all" data-i18n="eng.cat.all">Tất cả</button>
+                    <button type="button" class="chip-btn" data-cat="interview" data-i18n="eng.cat.interview">Phỏng vấn</button>
+                    <button type="button" class="chip-btn" data-cat="email" data-i18n="eng.cat.email">Email công sở</button>
+                    <button type="button" class="chip-btn" data-cat="standup" data-i18n="eng.cat.standup">Họp nhóm / Tech</button>
+                    <button type="button" class="chip-btn" data-cat="cv" data-i18n="eng.cat.cv">Viết CV</button>
+                </div>
+
+                <div id="engCardsGrid" class="eng-grid"></div>
+            </div>
+        </section>
+
+        <!-- ============================================================
+             TOOL 04: SMART STUDENT CHATBOT (100% FREE CLIENT-SIDE)
+             ============================================================ -->
+        <section id="panel-chat" class="tool-panel" role="tabpanel">
+            <div class="glass-card chat-card">
+                <div class="card-head">
+                    <span class="card-kicker" data-i18n="chat.kicker">04 · TRỢ LÝ SINH VIÊN TỨC THÌ · 0 ĐỒNG PHÍ API</span>
+                    <h2 class="card-title" data-i18n="chat.title">Hỏi đáp Lộ trình, CV, GPA &amp; Thực tập cùng DK Assistant</h2>
+                </div>
+
+                <div id="chatQuickChips" class="chip-bar"></div>
+
+                <div id="chatMessages" class="chat-messages" aria-live="polite"></div>
+
+                <form id="chatForm" class="chat-form">
+                    <input id="chatInput" type="text" autocomplete="off" placeholder="Nhập câu hỏi của bạn (VD: làm sao lên bằng Giỏi, viết CV năm 4, học AI từ đâu...)" />
+                    <button type="submit" class="btn-primary" data-i18n="chat.send">Gửi →</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer class="hub-footer">
+        <div class="hub-footer__inner">
+            <span>© 2026 <strong>Nguyễn Duy Khánh</strong> · <a href="../">duykhanh.cv</a></span>
+            <div class="hub-footer__links">
+                <a href="https://zalo.me/0857484886" target="_blank" rel="noopener noreferrer">Zalo: 0857 484 886 ↗</a>
+                <a href="https://www.linkedin.com/in/khanhnguyen-it/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+                <a href="https://github.com/ndkhanhit" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="tools.js?v=20261214a"></script>
+</body>
+</html>

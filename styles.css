@@ -5296,3 +5296,22 @@ body.theme-light .floating-quick-connect {
         display: none !important;
     }
 }
+
+
+/* Student Hub Highlight Pills */
+.nav-link--hub {
+    padding: 5px 12px;
+    border-radius: 999px;
+    border: 1px solid rgba(52, 211, 153, 0.48);
+    background: rgba(52, 211, 153, 0.1);
+    color: var(--accent-teal) !important;
+}
+.nav-link--hub:hover {
+    background: rgba(52, 211, 153, 0.22);
+}
+.hero-social-pill--hub {
+    border-color: rgba(52, 211, 153, 0.5);
+    background: rgba(52, 211, 153, 0.1);
+    color: var(--accent-teal);
+    font-weight: 600;
+}
