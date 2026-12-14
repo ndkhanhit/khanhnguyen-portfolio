@@ -94,9 +94,9 @@
         'eng.cat.standup': { vi: 'Họp nhóm / Tech', en: 'Standup / Tech', zh: '团队站会' },
         'eng.cat.cv': { vi: 'Viết CV', en: 'CV / Resume', zh: '简历表达' },
 
-        'chat.kicker': { vi: '05 · TRỢ LÝ AI SINH VIÊN · ĐỌC BỐI CẢNH GPA & CHECKLIST THẬT', en: '05 · CONTEXT-AWARE AI MENTOR (DEEPSEEK / OPENROUTER READY)', zh: '05 · 结合真实 GPA 与清单的 AI 学生导师' },
-        'chat.title': { vi: 'Hỏi đáp cùng DK AI Mentor', en: 'Chat with DK AI Mentor', zh: '与 DK AI 导师对话' },
-        'chat.aiBtn': { vi: '⚡ Kết nối DeepSeek / OpenRouter AI', en: '⚡ Connect DeepSeek / OpenRouter AI', zh: '⚡ 接入 DeepSeek / OpenRouter AI' },
+        'chat.kicker': { vi: '05 · TRỢ LÝ AI SINH VIÊN · CHẠY TRỰC TIẾP GOOGLE GEMINI AI', en: '05 · LIVE GEMINI AI STUDENT MENTOR · CONTEXT-AWARE', zh: '05 · 实时 Google Gemini AI 学生导师' },
+        'chat.title': { vi: 'Hỏi đáp tự do cùng DK AI Mentor', en: 'Chat with DK AI Mentor', zh: '与 DK AI 导师自由对话' },
+        'chat.liveBadge': { vi: 'Gemini AI Live · Miễn phí 100%', en: 'Gemini AI Live · 100% Free', zh: 'Gemini AI 实时在线 · 100% 免费' },
         'chat.send': { vi: 'Gửi →', en: 'Send →', zh: '发送 →' },
 
         'fb.kicker': { vi: 'Ý KIẾN & ĐỀ XUẤT TỪ SINH VIÊN · OTHERS', en: 'STUDENT FEEDBACK & REQUESTS · OTHERS', zh: '学生反馈与功能建议 · 其他' },
@@ -854,7 +854,11 @@
     updateAiStatus();
     switchLang(lang);
     appendMsg(
-        'Chào bạn! Mình là <strong>DK AI Mentor</strong>. Mình có thể <strong>phân tích trực tiếp GPA &amp; mục tiêu</strong> bạn vừa nhập ở tab 1, tư vấn học bổng, CV, lộ trình IT/AI hoặc ngành ngoài IT — hoặc bấm <strong>⚡ Kết nối DeepSeek / OpenRouter AI</strong> để chat tự do bằng AI!',
+        lang === 'en'
+            ? 'Hi! I\'m <strong>DK AI Mentor</strong> (powered live by <strong>Google Gemini AI</strong>). I automatically read the GPA &amp; checklist data you enter on this page — ask me anything about study plans, scholarships, CVs, internships, or career paths!'
+            : (lang === 'zh'
+                ? '你好！我是 <strong>DK AI 导师</strong>（由 <strong>Google Gemini AI</strong> 实时驱动）。我会自动结合你在本页填写的 GPA 与毕业清单——欢迎自由提问任何学业、奖学金、简历或职业规划问题！'
+                : 'Chào bạn! Mình là <strong>DK AI Mentor</strong> (kết nối trực tiếp <strong>Google Gemini AI miễn phí 100%</strong>). Mình tự động đọc GPA &amp; Checklist bạn đang nhập trên trang để tư vấn sát thực tế — bạn hãy hỏi tự do bất kỳ câu hỏi nào nhé!'),
         'bot'
     );
 })();
