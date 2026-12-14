@@ -5015,3 +5015,16 @@ body.theme-light .hero-marquee {
         animation: none !important;
     }
 }
+
+
+/* Frosted sticky header clarity while scrolling */
+.site-header {
+    background: rgba(6, 11, 22, 0.84) !important;
+    backdrop-filter: blur(14px) saturate(140%);
+    -webkit-backdrop-filter: blur(14px) saturate(140%);
+    border-bottom: 1px solid var(--border-hairline);
+}
+
+body.theme-light .site-header {
+    background: rgba(246, 244, 238, 0.88) !important;
+}
