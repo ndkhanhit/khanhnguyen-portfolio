@@ -5209,7 +5209,7 @@ body.theme-light .site-header {
     color: #04101d;
 }
 
-/* Floating Quick-Connect Dock (Desktop Only) */
+/* Floating Quick-Connect Dock (Desktop Only — reveals smoothly after scrolling past Hero) */
 .floating-quick-connect {
     position: fixed;
     right: 22px;
@@ -5225,6 +5225,16 @@ body.theme-light .site-header {
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
     box-shadow: 0 14px 36px -10px rgba(0, 0, 0, 0.72);
+    opacity: 0;
+    transform: translateY(18px);
+    pointer-events: none;
+    transition: opacity 0.28s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.floating-quick-connect.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
 }
 
 body.theme-light .floating-quick-connect {

@@ -405,12 +405,36 @@ window.TPL.Effects = (function () {
         requestAnimationFrame(step);
     }
 
+    /* ------------------------------------------------------------------------
+       7. FLOATING QUICK-CONNECT SCROLL VISIBILITY (HIDES ON HERO MARQUEE)
+       ------------------------------------------------------------------------ */
+    function initFloatingQuickConnect() {
+        const dock = document.querySelector('.floating-quick-connect');
+        if (!dock) return;
+        let ticking = false;
+
+        function update() {
+            ticking = false;
+            const y = window.pageYOffset || document.documentElement.scrollTop || 0;
+            dock.classList.toggle('is-visible', y > 360);
+        }
+
+        window.addEventListener('scroll', () => {
+            if (!ticking) {
+                ticking = true;
+                requestAnimationFrame(update);
+            }
+        }, { passive: true });
+        update();
+    }
+
     function init() {
         initAmbientNeuralCanvas();
         initTiltGlowCards();
         initGlowingRibbonCursor();
         startHeroRoleRotator();
         initCountUpMetrics();
+        initFloatingQuickConnect();
     }
 
     return {
