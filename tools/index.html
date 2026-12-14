@@ -20,7 +20,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="tools.css?v=20261214a" />
+    <link rel="stylesheet" href="tools.css?v=20261214b" />
 </head>
 <body class="theme-dark">
     <div class="hub-bg" aria-hidden="true">
@@ -55,28 +55,42 @@
                 <span class="hub-pill__dot" aria-hidden="true"></span>
                 <span data-i18n="hero.badge">100% MIỄN PHÍ · KHÔNG CẦN ĐĂNG NHẬP · CHẠY NGAY TRÊN TRÌNH DUYỆT</span>
             </div>
-            <h1 class="hub-hero__title" data-i18n-html="hero.title">Góc Sinh viên &amp; <em>Bộ công cụ Thực chiến</em></h1>
+            <h1 class="hub-hero__title" data-i18n-html="hero.title">Góc Sinh viên ĐHAG &amp; <em>Bộ công cụ Thực chiến</em></h1>
             <p class="hub-hero__desc" data-i18n="hero.desc">
-                Được xây dựng bởi Nguyễn Duy Khánh (Endava · ĐH An Giang) giúp sinh viên tính điểm tốt nghiệp, chọn đúng hướng đi nghề nghiệp, luyện tiếng Anh công sở và hỏi đáp lộ trình hoàn toàn miễn phí.
+                Thiết kế riêng cho sinh viên Trường Đại học An Giang (ĐHQG-HCM) &amp; ĐBSCL: tính điểm thi cuối kỳ, dự báo GPA &amp; học bổng KKHT, checklist điều kiện ra trường, định hướng nghề nghiệp và luyện tiếng Anh đi làm — hoàn toàn miễn phí.
             </p>
 
-            <!-- 4 Tool Tabs -->
-            <nav class="hub-tabs" role="tablist" aria-label="Chọn công cụ sinh viên">
+            <!-- AGU Quick Portal Links -->
+            <div class="agu-quick-links" aria-label="Liên kết nhanh ĐH An Giang">
+                <a href="https://www.agu.edu.vn/" target="_blank" rel="noopener noreferrer" class="agu-link-pill">🏛️ agu.edu.vn ↗</a>
+                <a href="https://regis.agu.edu.vn/" target="_blank" rel="noopener noreferrer" class="agu-link-pill">📋 Đăng ký HP (Regis) ↗</a>
+                <a href="https://elearning.agu.edu.vn/" target="_blank" rel="noopener noreferrer" class="agu-link-pill">💻 E-Learning AGU ↗</a>
+                <a href="https://pdt.agu.edu.vn/" target="_blank" rel="noopener noreferrer" class="agu-link-pill">📚 Phòng Đào tạo ↗</a>
+                <a href="https://ctsv.agu.edu.vn/" target="_blank" rel="noopener noreferrer" class="agu-link-pill">🎖️ Công tác SV ↗</a>
+                <a href="https://mekong-english-aii.vercel.app/" target="_blank" rel="noopener noreferrer" class="agu-link-pill agu-link-pill--accent">✨ MEKONG English AI ↗</a>
+            </div>
+
+            <!-- 5 Practical Tool Tabs -->
+            <nav class="hub-tabs hub-tabs--5" role="tablist" aria-label="Chọn công cụ sinh viên">
                 <button type="button" class="hub-tab is-active" role="tab" aria-selected="true" data-tab="gpa">
                     <span class="hub-tab__icon">🎓</span>
-                    <span data-i18n="tab.gpa">Tính GPA &amp; Dự báo</span>
+                    <span data-i18n="tab.gpa">GPA &amp; Điểm thi</span>
+                </button>
+                <button type="button" class="hub-tab" role="tab" aria-selected="false" data-tab="agu">
+                    <span class="hub-tab__icon">✅</span>
+                    <span data-i18n="tab.agu">Học bổng &amp; Ra trường</span>
                 </button>
                 <button type="button" class="hub-tab" role="tab" aria-selected="false" data-tab="career">
                     <span class="hub-tab__icon">🧭</span>
-                    <span data-i18n="tab.career">Gợi ý Nghề &amp; Lộ trình</span>
+                    <span data-i18n="tab.career">Nghề &amp; Lộ trình</span>
                 </button>
                 <button type="button" class="hub-tab" role="tab" aria-selected="false" data-tab="english">
                     <span class="hub-tab__icon">🗣️</span>
-                    <span data-i18n="tab.english">Tiếng Anh Công sở</span>
+                    <span data-i18n="tab.english">Tiếng Anh Đi làm</span>
                 </button>
                 <button type="button" class="hub-tab" role="tab" aria-selected="false" data-tab="chat">
                     <span class="hub-tab__icon">🤖</span>
-                    <span data-i18n="tab.chat">Chatbot Sinh viên</span>
+                    <span data-i18n="tab.chat">Cố vấn ĐHAG</span>
                 </button>
             </nav>
         </section>
@@ -154,6 +168,87 @@
                         <button id="copyGpaBtn" type="button" class="btn-primary" data-i18n="gpa.copyBtn">Sao chép kết quả &amp; chia sẻ</button>
                         <button id="resetGpaBtn" type="button" class="btn-ghost" data-i18n="gpa.resetBtn">Đặt lại</button>
                     </div>
+                </div>
+            </div>
+
+            <!-- Final Exam Target Calculator (Mùa thi ĐHAG) -->
+            <div class="glass-card mt-20">
+                <div class="card-head">
+                    <span class="card-kicker" data-i18n="exam.kicker">MÙA THI ĐHAG · TÍNH ĐIỂM THI CUỐI KỲ CẦN ĐẠT</span>
+                    <h2 class="card-title" data-i18n="exam.title">Cần bao nhiêu điểm cuối kỳ để Qua môn / Đạt B / Đạt A?</h2>
+                </div>
+                <div class="exam-grid">
+                    <div class="form-grid">
+                        <label class="field">
+                            <span data-i18n="exam.midScore">Điểm quá trình / giữa kỳ (hệ 10)</span>
+                            <input id="examMidScore" type="number" min="0" max="10" step="0.1" value="7.5" />
+                        </label>
+                        <label class="field">
+                            <span data-i18n="exam.weight">Tỷ lệ Quá trình / Cuối kỳ</span>
+                            <select id="examWeight">
+                                <option value="0.5" selected>50% Quá trình — 50% Cuối kỳ</option>
+                                <option value="0.4">40% Quá trình — 60% Cuối kỳ</option>
+                                <option value="0.3">30% Quá trình — 70% Cuối kỳ</option>
+                            </select>
+                        </label>
+                    </div>
+                    <div id="examTargetsOut" class="exam-targets"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================
+             TOOL 02: AGU SCHOLARSHIP CHECKER & GRADUATION CHECKLIST
+             ============================================================ -->
+        <section id="panel-agu" class="tool-panel" role="tabpanel">
+            <div class="gpa-grid">
+                <!-- Left: Học bổng KKHT ĐHAG -->
+                <div class="glass-card glass-card--accent">
+                    <div class="card-head">
+                        <span class="card-kicker" data-i18n="schol.kicker">XÉT HỌC BỔNG KHUYẾN KHÍCH HỌC TẬP (KKHT ĐHAG)</span>
+                        <h2 class="card-title" data-i18n="schol.title">Kiểm tra nhanh điều kiện Học bổng học kỳ</h2>
+                    </div>
+                    <div class="form-grid">
+                        <label class="field">
+                            <span data-i18n="schol.credits">Số tín chỉ học kỳ này</span>
+                            <input id="scholCredits" type="number" min="0" max="30" value="17" />
+                        </label>
+                        <label class="field">
+                            <span data-i18n="schol.gpa10">ĐTB học kỳ (hệ 10)</span>
+                            <input id="scholGpa10" type="number" min="0" max="10" step="0.05" value="8.2" />
+                        </label>
+                        <label class="field">
+                            <span data-i18n="schol.drl">Điểm rèn luyện (DRL)</span>
+                            <input id="scholDrl" type="number" min="0" max="100" step="1" value="85" />
+                        </label>
+                        <label class="field">
+                            <span data-i18n="schol.fail">Có môn dưới 5.0 / thi lại / kỷ luật?</span>
+                            <select id="scholFail">
+                                <option value="no" selected data-i18n="schol.no">Không (Tất cả ≥ 5.0 lần đầu)</option>
+                                <option value="yes" data-i18n="schol.yes">Có môn &lt; 5.0 hoặc kỷ luật</option>
+                            </select>
+                        </label>
+                    </div>
+                    <div id="scholResultBox" class="forecast-box mt-16"></div>
+                    <p class="text-note" data-i18n="schol.note">* Tham chiếu điều kiện phổ biến tại ĐHAG (≥ 15 TC, ĐTB ≥ 7.0, DRL ≥ 70, không môn dưới trung bình). Luôn đối chiếu thêm thông báo chính thức của Phòng CTSV từng học kỳ.</p>
+                </div>
+
+                <!-- Right: Checklist Chuẩn bị Tốt nghiệp ĐHAG -->
+                <div class="glass-card">
+                    <div class="card-head">
+                        <span class="card-kicker" data-i18n="check.kicker">CHECKLIST RA TRƯỜNG ĐH AN GIANG (TỰ LƯU TRÊN MÁY)</span>
+                        <h2 class="card-title" data-i18n="check.title">Kiểm tra điều kiện xét Tốt nghiệp</h2>
+                    </div>
+                    <div class="gpa-meter">
+                        <div class="check-progress-head">
+                            <span data-i18n="check.progress">Tiến độ sẵn sàng ra trường</span>
+                            <strong id="checkPct">0%</strong>
+                        </div>
+                        <div class="gpa-meter__track">
+                            <div id="checkMeterFill" class="gpa-meter__fill" style="width: 0%"></div>
+                        </div>
+                    </div>
+                    <div id="aguChecklist" class="agu-checklist"></div>
                 </div>
             </div>
         </section>
@@ -240,6 +335,6 @@
         </div>
     </footer>
 
-    <script src="tools.js?v=20261214a"></script>
+    <script src="tools.js?v=20261214b"></script>
 </body>
 </html>

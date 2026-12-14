@@ -14,19 +14,42 @@
             zh: '100% 免费 · 无需登录 · 浏览器即开即用'
         },
         'hero.title': {
-            vi: 'Góc Sinh viên &amp; <em>Bộ công cụ Thực chiến</em>',
-            en: 'Student Hub &amp; <em>Practical Career Tools</em>',
-            zh: '学生成长中心与 <em>实用工具箱</em>'
+            vi: 'Góc Sinh viên ĐHAG &amp; <em>Bộ công cụ Thực chiến</em>',
+            en: 'AGU Student Hub &amp; <em>Practical Study Tools</em>',
+            zh: '安江大学学生中心与 <em>实用工具箱</em>'
         },
         'hero.desc': {
-            vi: 'Được xây dựng bởi Nguyễn Duy Khánh (Endava · ĐH An Giang) giúp sinh viên tính điểm tốt nghiệp, chọn đúng hướng đi nghề nghiệp, luyện tiếng Anh công sở và hỏi đáp lộ trình hoàn toàn miễn phí.',
-            en: 'Built by Nguyen Duy Khanh (Endava · An Giang University) to help students forecast graduation GPA, discover IT/tech career roadmaps, practice workplace English with audio, and get instant guidance for free.',
-            zh: '由阮维庆（Endava · 安江大学）打造，免费助力大学生预测毕业绩点、规划职业路线、练习带语音的职场英语，并随时通过智能助手答疑。'
+            vi: 'Thiết kế riêng cho sinh viên Trường Đại học An Giang (ĐHQG-HCM) & ĐBSCL: tính điểm thi cuối kỳ, dự báo GPA & học bổng KKHT, checklist điều kiện ra trường, định hướng nghề nghiệp và luyện tiếng Anh đi làm — hoàn toàn miễn phí.',
+            en: 'Tailored for An Giang University (VNU-HCM) & Mekong Delta students: final exam target calculator, GPA & scholarship checker, graduation checklist, IT career roadmap, and workplace English — 100% free.',
+            zh: '专为安江大学（胡志明市国家大学）及湄公河三角洲学生打造：期末目标分计算、GPA 与奖学金自测、毕业条件清单、职业路线与职场英语——完全免费。'
         },
-        'tab.gpa': { vi: 'Tính GPA & Dự báo', en: 'GPA Forecast', zh: 'GPA 与毕业预测' },
-        'tab.career': { vi: 'Gợi ý Nghề & Lộ trình', en: 'Career Roadmap', zh: '职业方向与路线' },
-        'tab.english': { vi: 'Tiếng Anh Công sở', en: 'Work English', zh: '职场与面试英语' },
-        'tab.chat': { vi: 'Chatbot Sinh viên', en: 'Student Chatbot', zh: '学生智能助手' },
+        'tab.gpa': { vi: 'GPA & Điểm thi', en: 'GPA & Exams', zh: 'GPA 与期末分' },
+        'tab.agu': { vi: 'Học bổng & Ra trường', en: 'Scholarship & Grad', zh: '奖学金与毕业' },
+        'tab.career': { vi: 'Nghề & Lộ trình', en: 'Career Roadmap', zh: '职业方向与路线' },
+        'tab.english': { vi: 'Tiếng Anh Đi làm', en: 'Work English', zh: '职场与面试英语' },
+        'tab.chat': { vi: 'Cố vấn ĐHAG', en: 'AGU Assistant', zh: '安江大学助手' },
+
+        'exam.kicker': { vi: 'MÙA THI ĐHAG · TÍNH ĐIỂM THI CUỐI KỲ CẦN ĐẠT', en: 'EXAM SEASON · FINAL EXAM TARGET CALCULATOR', zh: '期末季 · 期末考试目标分计算器' },
+        'exam.title': { vi: 'Cần bao nhiêu điểm cuối kỳ để Qua môn / Đạt B / Đạt A?', en: 'What Final Exam Score Do You Need to Pass / Get B / Get A?', zh: '期末考多少分才能及格 / 拿 B / 拿 A？' },
+        'exam.midScore': { vi: 'Điểm quá trình / giữa kỳ (hệ 10)', en: 'Midterm / Process Score (0–10)', zh: '平时 / 期中成绩（10分制）' },
+        'exam.weight': { vi: 'Tỷ lệ Quá trình / Cuối kỳ', en: 'Process / Final Weight Split', zh: '平时 / 期末权重比例' },
+
+        'schol.kicker': { vi: 'XÉT HỌC BỔNG KHUYẾN KHÍCH HỌC TẬP (KKHT ĐHAG)', en: 'AGU MERIT SCHOLARSHIP QUICK CHECKER', zh: '安江大学励志奖学金条件自测' },
+        'schol.title': { vi: 'Kiểm tra nhanh điều kiện Học bổng học kỳ', en: 'Check Semester Scholarship Eligibility', zh: '快速检测本学期奖学金资格' },
+        'schol.credits': { vi: 'Số tín chỉ học kỳ này', en: 'Credits This Semester', zh: '本学期修读学分' },
+        'schol.gpa10': { vi: 'ĐTB học kỳ (hệ 10)', en: 'Semester Avg (0–10)', zh: '本学期平均分（10分制）' },
+        'schol.drl': { vi: 'Điểm rèn luyện (DRL)', en: 'Training Score (0–100)', zh: '综合素质/德育分（100分制）' },
+        'schol.fail': { vi: 'Có môn dưới 5.0 / thi lại / kỷ luật?', en: 'Any Course < 5.0 or Retake?', zh: '是否有课程低于 5.0 或补考？' },
+        'schol.no': { vi: 'Không (Tất cả ≥ 5.0 lần đầu)', en: 'No (All ≥ 5.0 first attempt)', zh: '无（全部首次 ≥ 5.0）' },
+        'schol.yes': { vi: 'Có môn < 5.0 hoặc kỷ luật', en: 'Yes (Course < 5.0 or disciplinary)', zh: '有低于 5.0 或违纪' },
+        'schol.note': {
+            vi: '* Tham chiếu điều kiện phổ biến tại ĐHAG (≥ 15 TC, ĐTB ≥ 7.0, DRL ≥ 70, không môn dưới trung bình). Luôn đối chiếu thêm thông báo chính thức của Phòng CTSV từng học kỳ.',
+            en: '* Based on common AGU merit scholarship rules (≥ 15 credits, Avg ≥ 7.0, Training ≥ 70, no failed courses). Always verify with the Student Affairs Office each semester.',
+            zh: '* 参考安江大学常规奖学金标准（≥15学分、均分≥7.0、德育分≥70且无挂科），最终以学生工作处当学期通知为准。'
+        },
+        'check.kicker': { vi: 'CHECKLIST RA TRƯỜNG ĐH AN GIANG (TỰ LƯU TRÊN MÁY)', en: 'AGU GRADUATION READINESS CHECKLIST (AUTO-SAVED)', zh: '安江大学毕业条件自查清单（自动保存）' },
+        'check.title': { vi: 'Kiểm tra điều kiện xét Tốt nghiệp', en: 'Track Graduation Requirements', zh: '毕业资格进度追踪' },
+        'check.progress': { vi: 'Tiến độ sẵn sàng ra trường', en: 'Graduation Readiness', zh: '毕业准备进度' },
 
         'gpa.kicker': { vi: '01 · DỰ BÁO XẾP LOẠI TỐT NGHIỆP (HỆ 4.0)', en: '01 · GRADUATION GPA FORECAST (4.0 SCALE)', zh: '01 · 毕业绩点与学位等级预测（4.0制）' },
         'gpa.title': { vi: 'Tính GPA & Mục tiêu các kỳ còn lại', en: 'GPA Calculator & Remaining Semesters Target', zh: '计算 GPA 与剩余学期目标' },
@@ -134,6 +157,9 @@
         }
 
         calculateGpa();
+        calculateExamTargets();
+        calculateScholarship();
+        renderAguChecklist();
         renderQuiz();
         renderEnglishCards(currentEngCat);
         renderChatQuickChips();
@@ -304,6 +330,131 @@
         btn.textContent = lang === 'en' ? 'Copied!' : (lang === 'zh' ? '已复制！' : 'Đã sao chép!');
         setTimeout(() => { btn.textContent = orig; }, 1800);
     });
+
+    /* ========================================================================
+       2B. FINAL EXAM TARGET CALCULATOR, AGU SCHOLARSHIP & GRAD CHECKLIST
+       ======================================================================== */
+    const examMid = document.getElementById('examMidScore');
+    const examWeight = document.getElementById('examWeight');
+
+    function calculateExamTargets() {
+        const out = document.getElementById('examTargetsOut');
+        if (!out || !examMid || !examWeight) return;
+        const mid = Math.max(0, Math.min(10, parseFloat(examMid.value) || 0));
+        const wMid = parseFloat(examWeight.value) || 0.5;
+        const wFin = 1 - wMid;
+
+        const goals = [
+            { label: lang === 'en' ? 'Pass (4.0)' : (lang === 'zh' ? '及格 (4.0)' : 'Qua môn (4.0)'), total: 4.0 },
+            { label: lang === 'en' ? 'C+ / 5.5' : (lang === 'zh' ? '中等 (5.5)' : 'Đạt C+ (5.5)'), total: 5.5 },
+            { label: lang === 'en' ? 'B (7.0)' : (lang === 'zh' ? '良好 B (7.0)' : 'Đạt B (7.0)'), total: 7.0 },
+            { label: lang === 'en' ? 'A (8.5)' : (lang === 'zh' ? '优秀 A (8.5)' : 'Đạt A (8.5)'), total: 8.5 }
+        ];
+
+        out.innerHTML = goals.map(g => {
+            const need = (g.total - mid * wMid) / wFin;
+            const capped = Math.max(0, need);
+            const impossible = need > 10;
+            const cls = impossible ? 'is-hard' : (capped <= 7.5 ? 'is-ok' : '');
+            const valText = impossible ? '> 10' : capped.toFixed(1);
+            const hint = impossible
+                ? (lang === 'en' ? 'Over 10' : (lang === 'zh' ? '超满分' : 'Vượt 10đ'))
+                : (capped <= 5 ? (lang === 'en' ? 'Safe!' : (lang === 'zh' ? '稳妥' : 'Dễ đạt')) : (lang === 'en' ? 'Focus!' : (lang === 'zh' ? '加油' : 'Cần cố gắng')));
+            return `
+                <div class="exam-pill ${cls}">
+                    <span>${g.label}</span>
+                    <strong>${valText}</strong>
+                    <small>${hint}</small>
+                </div>`;
+        }).join('');
+    }
+    if (examMid) examMid.addEventListener('input', calculateExamTargets);
+    if (examWeight) examWeight.addEventListener('change', calculateExamTargets);
+
+    const scholCr = document.getElementById('scholCredits');
+    const scholGpa = document.getElementById('scholGpa10');
+    const scholDrl = document.getElementById('scholDrl');
+    const scholFail = document.getElementById('scholFail');
+
+    function calculateScholarship() {
+        const box = document.getElementById('scholResultBox');
+        if (!box || !scholCr) return;
+        const cr = parseInt(scholCr.value, 10) || 0;
+        const g10 = parseFloat(scholGpa.value) || 0;
+        const drl = parseInt(scholDrl.value, 10) || 0;
+        const hasFail = scholFail.value === 'yes';
+
+        const reasons = [];
+        if (cr < 15) reasons.push(lang === 'en' ? `Credits (${cr}) < 15` : (lang === 'zh' ? `学分 (${cr}) < 15` : `Số tín chỉ (${cr}) < 15 TC`));
+        if (g10 < 7.0) reasons.push(lang === 'en' ? `Avg (${g10.toFixed(2)}) < 7.0` : (lang === 'zh' ? `均分 (${g10.toFixed(2)}) < 7.0` : `ĐTB (${g10.toFixed(2)}) < 7.0`));
+        if (drl < 70) reasons.push(lang === 'en' ? `Training (${drl}) < 70` : (lang === 'zh' ? `德育分 (${drl}) < 70` : `ĐRL (${drl}) < 70`));
+        if (hasFail) reasons.push(lang === 'en' ? 'Has course < 5.0 or disciplinary issue' : (lang === 'zh' ? '有课程低于 5.0 或违纪' : 'Có môn < 5.0 / thi lại / kỷ luật'));
+
+        if (reasons.length) {
+            box.innerHTML = lang === 'en'
+                ? `<strong>Not yet eligible</strong> for AGU Merit Scholarship:<br>• ${reasons.join('<br>• ')}`
+                : (lang === 'zh'
+                    ? `<strong>暂未达到</strong>安江大学奖学金条件：<br>• ${reasons.join('<br>• ')}`
+                    : `<strong>Chưa đủ điều kiện xét học bổng KKHT:</strong><br>• ${reasons.join('<br>• ')}`);
+        } else {
+            let tier = lang === 'en' ? 'Good (Khá)' : (lang === 'zh' ? '良好 (Khá)' : 'Loại Khá');
+            if (g10 >= 9.0 && drl >= 90) tier = lang === 'en' ? 'Excellent (Xuất sắc)' : (lang === 'zh' ? '优秀 (Xuất sắc)' : 'Loại Xuất sắc');
+            else if (g10 >= 8.0 && drl >= 80) tier = lang === 'en' ? 'Very Good (Giỏi)' : (lang === 'zh' ? '优良 (Giỏi)' : 'Loại Giỏi');
+
+            box.innerHTML = lang === 'en'
+                ? `✅ <strong>Eligible!</strong> Estimated tier: <strong>${tier}</strong> (ranked within your class/faculty quota).`
+                : (lang === 'zh'
+                    ? `✅ <strong>符合参评资格！</strong>预计等级：<strong>${tier}</strong>（按班级/学院名额择优评定）。`
+                    : `✅ <strong>Đủ điều kiện xét Học bổng KKHT ĐHAG!</strong> Mức dự kiến: <strong>${tier}</strong> (xét từ trên xuống theo chỉ tiêu lớp/khoa).`);
+        }
+    }
+    [scholCr, scholGpa, scholDrl, scholFail].forEach(el => {
+        if (el) el.addEventListener('input', calculateScholarship);
+    });
+
+    const AGU_CHECKS = [
+        { id: 'credits', vi: 'Tích lũy đủ tổng tín chỉ CTĐT (không còn môn nợ F)', en: 'Completed all required program credits (zero F grades)', zh: '修满专业全部规定学分（无挂科）' },
+        { id: 'gdqp', vi: 'Hoàn thành Chứng chỉ Giáo dục Quốc phòng & An ninh (GDQP)', en: 'Completed National Defense Education certificate', zh: '完成国防安全教育证书' },
+        { id: 'gdtc', vi: 'Hoàn thành đủ các học phần Giáo dục Thể chất (GDTC)', en: 'Completed Physical Education requirements', zh: '完成全部体育必修课程' },
+        { id: 'lang', vi: 'Đạt Chuẩn đầu ra Ngoại ngữ (VSTEP B1 / TOEIC / IELTS theo khóa)', en: 'Met Foreign Language Exit Standard (VSTEP B1 / TOEIC / IELTS)', zh: '达到外语毕业标准（VSTEP B1 / TOEIC / IELTS）' },
+        { id: 'it', vi: 'Đạt Chuẩn đầu ra Tin học (CNTT cơ bản / MOS hoặc miễn theo ngành)', en: 'Met IT Exit Standard (Basic IT / MOS / IT major waiver)', zh: '达到信息技术毕业标准' },
+        { id: 'thesis', vi: 'Hoàn thành Thực tập tốt nghiệp & Khóa luận / Chuyên đề', en: 'Completed Graduation Internship & Thesis / Capstone', zh: '完成毕业实习与毕业论文/设计' },
+        { id: 'admin', vi: 'Đủ Điểm rèn luyện, Sinh hoạt công dân & không nợ học phí/thư viện', en: 'Completed Training Score, Civic Week & cleared tuition/library', zh: '德育分达标、无欠缴学费及图书归还完毕' }
+    ];
+
+    let checkState = {};
+    try { checkState = JSON.parse(localStorage.getItem('dk_agu_checks') || '{}'); } catch (e) {}
+
+    function renderAguChecklist() {
+        const host = document.getElementById('aguChecklist');
+        if (!host) return;
+        let done = 0;
+        host.innerHTML = AGU_CHECKS.map(item => {
+            const checked = Boolean(checkState[item.id]);
+            if (checked) done++;
+            return `
+                <label class="agu-check-item${checked ? ' is-done' : ''}">
+                    <input type="checkbox" data-check="${item.id}" ${checked ? 'checked' : ''} />
+                    <span>${item[lang] || item.vi}</span>
+                </label>`;
+        }).join('');
+        const pct = Math.round((done / AGU_CHECKS.length) * 100);
+        const pctEl = document.getElementById('checkPct');
+        const fillEl = document.getElementById('checkMeterFill');
+        if (pctEl) pctEl.textContent = `${pct}% (${done}/${AGU_CHECKS.length})`;
+        if (fillEl) fillEl.style.width = `${pct}%`;
+    }
+
+    const aguHost = document.getElementById('aguChecklist');
+    if (aguHost) {
+        aguHost.addEventListener('change', e => {
+            const inp = e.target.closest('[data-check]');
+            if (!inp) return;
+            checkState[inp.dataset.check] = inp.checked;
+            try { localStorage.setItem('dk_agu_checks', JSON.stringify(checkState)); } catch (err) {}
+            renderAguChecklist();
+        });
+    }
 
     /* ========================================================================
        3. TOOL 02: 60s CAREER QUIZ & ROADMAP
@@ -585,6 +736,13 @@
 
     function getBotReply(raw) {
         const q = raw.toLowerCase();
+        if (/học bổng|kkht|rèn luyện|drl|奖学金/.test(q)) {
+            return lang === 'en'
+                ? '<strong>AGU Merit Scholarship Checklist:</strong> Complete at least <strong>15 credits</strong> in the semester, semester average <strong>≥ 7.0/10</strong>, training score <strong>≥ 70</strong>, and <strong>no course below 5.0</strong> on first attempt. Test your exact eligibility in the <strong>Scholarship &amp; Grad</strong> tab!'
+                : (lang === 'zh'
+                    ? '<strong>安江大学奖学金要点：</strong>单学期至少修满 <strong>15学分</strong>、均分 <strong>≥ 7.0/10</strong>、德育分 <strong>≥ 70</strong> 且无首次不及格课程。点击上方 <strong>奖学金与毕业</strong> 标签立即自测！'
+                    : '<strong>Điều kiện xét Học bổng KKHT ĐHAG:</strong> Tối thiểu <strong>15 tín chỉ/học kỳ</strong>, ĐTB học kỳ <strong>≥ 7.0</strong> (Khá) / <strong>≥ 8.0</strong> (Giỏi) / <strong>≥ 9.0</strong> (Xuất sắc), điểm rèn luyện <strong>≥ 70</strong> và <strong>không có môn dưới 5.0</strong> lần thi đầu. Bạn bấm tab <strong>Học bổng &amp; Ra trường</strong> để kiểm tra ngay nhé!');
+        }
         if (/gpa|điểm|giỏi|xuất sắc|tín chỉ|bằng|绩点|学分/.test(q)) {
             return lang === 'en'
                 ? '<strong>GPA Strategy:</strong> Focus first on high-credit courses (3–4 credits) and retake any D/C core course if your university replaces the old grade. Switch to the <strong>GPA Forecast</strong> tab above to compute the exact average you need for remaining credits!'
