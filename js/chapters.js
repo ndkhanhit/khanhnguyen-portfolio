@@ -65,28 +65,37 @@ window.TPL.Chapters = (function () {
                 ? `<svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="${GITHUB_MARK}"/></svg>`
                 : `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>`;
 
+            const mediaHtml = project.image ? `
+                <div class="project-card__media">
+                    <img src="${project.image}" alt="${project.title}" loading="lazy" decoding="async" />
+                    <span class="project-card__media-num">${project.index}</span>
+                </div>` : '';
+
             return `
-            <article class="project-card" data-reveal data-project-idx="${idx}" role="button" tabindex="0"
+            <article class="project-card${project.image ? ' has-media' : ''}" data-reveal data-project-idx="${idx}" role="button" tabindex="0"
                      aria-haspopup="dialog" aria-label="${readLabel}: ${project.title}" data-cursor-label="INSPECT">
-                <div class="project-card__top">
-                    <span class="project-card__num">${project.index}</span>
-                    <span class="project-card__type">${typeText}</span>
-                </div>
-                <h3 class="project-card__title">${project.title}</h3>
-                <p class="project-card__desc">${descText}</p>
-                <div class="project-card__foot">
-                    <div class="project-card__tags">${tagsHtml}</div>
-                    <div class="project-card__actions">
-                        ${demoBtnHtml}
-                        <a class="project-card__link"
-                           href="${project.url}"
-                           target="_blank"
-                           rel="noopener noreferrer"
-                           data-cursor-label="${isGithub ? 'GITHUB ↗' : 'OPEN ↗'}"
-                           aria-label="${isGithub ? gitLabel : primaryLabel}: ${project.title}">
-                            ${primaryIconHtml}
-                            <span>${primaryLabel}</span>
-                        </a>
+                ${mediaHtml}
+                <div class="project-card__body">
+                    <div class="project-card__top">
+                        <span class="project-card__num">${project.index}</span>
+                        <span class="project-card__type">${typeText}</span>
+                    </div>
+                    <h3 class="project-card__title">${project.title}</h3>
+                    <p class="project-card__desc">${descText}</p>
+                    <div class="project-card__foot">
+                        <div class="project-card__tags">${tagsHtml}</div>
+                        <div class="project-card__actions">
+                            ${demoBtnHtml}
+                            <a class="project-card__link"
+                               href="${project.url}"
+                               target="_blank"
+                               rel="noopener noreferrer"
+                               data-cursor-label="${isGithub ? 'GITHUB ↗' : 'OPEN ↗'}"
+                               aria-label="${isGithub ? gitLabel : primaryLabel}: ${project.title}">
+                                ${primaryIconHtml}
+                                <span>${primaryLabel}</span>
+                            </a>
+                        </div>
                     </div>
                 </div>
             </article>`;

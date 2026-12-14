@@ -4083,3 +4083,288 @@ body.theme-light .conduit-card::after {
         display: none !important;
     }
 }
+
+
+/* ============================================================================
+   VISUAL PERSONALIZATION UPGRADE:
+   1. Hero Identity Pill & 4-Metric Impact Strip
+   2. 16:9 Visual Project Thumbnail Cards
+   3. Flex Card Hover Gallery (Desktop) / Smooth Snap Carousel (Mobile)
+   4. Featured Press Photo Card (Báo Thanh Niên)
+   ============================================================================ */
+
+/* 1. Hero Identity Pill & Metrics Strip */
+.hero-identity-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 16px 6px 6px;
+    margin-bottom: 18px;
+    border-radius: 999px;
+    border: 1px solid var(--border-accent);
+    background: rgba(8, 18, 36, 0.78);
+    box-shadow: 0 10px 28px -12px rgba(56, 189, 248, 0.4);
+    pointer-events: auto;
+}
+
+body.theme-light .hero-identity-pill {
+    background: rgba(255, 253, 248, 0.92);
+    box-shadow: 0 10px 24px -12px rgba(3, 105, 161, 0.2);
+}
+
+.hero-identity-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--accent-primary);
+    cursor: pointer;
+}
+
+.hero-identity-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--accent-teal);
+    box-shadow: 0 0 10px var(--accent-teal);
+    flex-shrink: 0;
+}
+
+.hero-identity-text {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    color: var(--text-primary);
+}
+
+.hero-metrics-strip {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    max-width: 740px;
+    margin: 26px auto 0;
+    pointer-events: auto;
+}
+
+.hero-metric {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    padding: 12px 10px;
+    border-radius: 14px;
+    border: 1px solid var(--border-hairline);
+    background: rgba(8, 18, 36, 0.74);
+}
+
+body.theme-light .hero-metric {
+    background: rgba(255, 253, 248, 0.88);
+}
+
+.hero-metric strong {
+    font-family: var(--font-display);
+    font-size: clamp(1.15rem, 2vw, 1.55rem);
+    font-weight: 700;
+    color: var(--accent-primary);
+    line-height: 1.1;
+}
+
+.hero-metric span {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.04em;
+    color: var(--text-secondary);
+    text-align: center;
+}
+
+/* 2. Visual 16:9 Project Thumbnail Cards */
+.project-card.has-media {
+    padding: 0;
+}
+
+.project-card__media {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-bottom: 1px solid var(--border-hairline);
+    background: rgba(5, 10, 20, 0.8);
+}
+
+.project-card__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.project-card:hover .project-card__media img {
+    transform: scale(1.045);
+}
+
+.project-card__media-num {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 9px;
+    border-radius: 999px;
+    background: rgba(6, 10, 20, 0.82);
+    color: var(--accent-primary);
+    border: 1px solid var(--border-accent);
+}
+
+.project-card__body {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 20px 22px 22px;
+}
+
+.project-card.has-media .project-card__num {
+    display: none;
+}
+
+/* 3. Personal Moments Gallery (Flex Hover Slider on Desktop · Snap Rail on Mobile) */
+.moments-gallery {
+    display: flex;
+    gap: 14px;
+    height: 350px;
+}
+
+.moment-slide {
+    position: relative;
+    flex: 1 1 0%;
+    min-width: 0;
+    border-radius: 18px;
+    overflow: hidden;
+    border: 1px solid var(--border-hairline);
+    background: var(--bg-panel);
+    cursor: pointer;
+    transition: flex 0.55s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease;
+}
+
+.moment-slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 22%;
+    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease;
+    filter: saturate(0.92) brightness(0.92);
+}
+
+.moment-slide:hover {
+    flex: 2.5 1 0%;
+    border-color: var(--border-accent);
+}
+
+.moment-slide:hover img {
+    transform: scale(1.04);
+    filter: saturate(1.08) brightness(1);
+}
+
+.moment-slide__cap {
+    position: absolute;
+    inset: auto 0 0 0;
+    padding: 36px 16px 16px;
+    background: linear-gradient(to top, rgba(4, 8, 18, 0.92) 0%, rgba(4, 8, 18, 0.55) 55%, transparent 100%);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    pointer-events: none;
+}
+
+.moment-slide__tag {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent-primary);
+}
+
+.moment-slide__title {
+    font-family: var(--font-sans);
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: #f8fafc;
+    line-height: 1.3;
+}
+
+/* 4. Press Featured Thumbnail (Báo Thanh Niên) */
+.press-card__thumb {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 6px;
+    border: 1px solid var(--border-hairline);
+}
+
+.press-card__thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    cursor: pointer;
+    transition: transform 0.4s ease;
+}
+
+.press-card__thumb:hover img {
+    transform: scale(1.04);
+}
+
+@media (max-width: 1024px) {
+    .moments-gallery {
+        display: flex;
+        height: auto;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+        padding-bottom: 8px;
+        gap: 12px;
+    }
+    .moment-slide {
+        flex: 0 0 76%;
+        height: 270px;
+        scroll-snap-align: start;
+        transition: none;
+    }
+    .moment-slide:hover {
+        flex: 0 0 76%;
+    }
+    .moment-slide img {
+        filter: none;
+    }
+}
+
+@media (max-width: 640px) {
+    .hero-identity-pill {
+        max-width: 92vw;
+        padding: 5px 12px 5px 5px;
+    }
+    .hero-identity-avatar {
+        width: 30px;
+        height: 30px;
+    }
+    .hero-identity-text {
+        font-size: 10px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+    .hero-metrics-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+        margin-top: 18px;
+        max-width: 340px;
+    }
+    .hero-metric {
+        padding: 9px 8px;
+    }
+    .moment-slide {
+        flex: 0 0 82%;
+        height: 250px;
+    }
+}
