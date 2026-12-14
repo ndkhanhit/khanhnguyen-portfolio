@@ -394,11 +394,20 @@ window.TPL.DATA = {
         'float.zalo': { vi: 'Nhắn Zalo', en: 'Chat Zalo', zh: 'Zalo 联系' },
         'float.email': { vi: 'Gửi Email', en: 'Send Email', zh: '发送邮件' },
         'float.top': { vi: 'Lên đầu trang', en: 'Back to top', zh: '返回顶部' },
+        'hubBanner.badge': { vi: '🎓 DÀNH CHO SINH VIÊN · MIỄN PHÍ 100%', en: '🎓 FOR STUDENTS · 100% FREE', zh: '🎓 面向大学生 · 100% 免费' },
+        'hubBanner.title': { vi: 'Góc Sinh viên & Bộ công cụ Học tập Thực chiến', en: 'Free Student Hub & Practical Career Toolkit', zh: '大学生实用学习与职业工具箱' },
+        'hubBanner.desc': {
+            vi: 'Tính điểm thi cuối kỳ & dự báo GPA ra trường, kiểm tra học bổng, checklist tốt nghiệp, trắc nghiệm định hướng nghề nghiệp, luyện tiếng Anh công sở có phát âm và chat trực tiếp với Google Gemini AI.',
+            en: 'Calculate final exam targets & graduation GPA, check merit scholarships, track graduation requirements, take the 60s career quiz, practice workplace English with audio, and chat live with Google Gemini AI.',
+            zh: '计算期末目标分与毕业 GPA、奖学金自测、自定义毕业清单、60秒职业测评、带语音职场英语及实时 Google Gemini AI 导师答疑。'
+        },
+        'hubBanner.cta': { vi: 'Mở Góc Sinh viên Ngay', en: 'Open Free Student Hub', zh: '立即打开学生工具箱' },
 
         'dock.home': { vi: 'Giới thiệu', en: 'About', zh: '简介' },
         'dock.pubs': { vi: 'Nghiên cứu', en: 'Research', zh: '研究' },
         'dock.projects': { vi: 'Dự án', en: 'Projects', zh: '项目' },
         'dock.activities': { vi: 'Hành trình', en: 'Career', zh: '历程' },
+        'dock.student': { vi: 'Sinh viên', en: 'Students', zh: '学生工具' },
         'dock.contact': { vi: 'Liên hệ', en: 'Contact', zh: '联系' },
 
         'loader.status': {
@@ -442,6 +451,11 @@ window.TPL.DATA = {
             vi: 'Khám phá 6 Dự án Live',
             en: 'Explore 6 Live Projects',
             zh: '探索 6 个线上项目'
+        },
+        'hero.ctaStudent': {
+            vi: 'Góc Sinh viên (GPA · Lộ trình · AI)',
+            en: 'Student Hub (GPA · Roadmap · AI)',
+            zh: '学生工具箱 (GPA · 路线 · AI)'
         },
         'hero.ctaContact': {
             vi: 'Liên hệ & Hợp tác',

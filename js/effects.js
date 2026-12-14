@@ -333,8 +333,8 @@ window.TPL.Effects = (function () {
         about: 'home',
         publications: 'publications',
         projects: 'projects',
-        activities: 'activities',
-        awards: 'activities',
+        activities: 'projects',
+        awards: 'projects',
         services: 'contact',
         contact: 'contact'
     };
