@@ -184,7 +184,149 @@ window.TPL.Effects = (function () {
     }
 
     /* ------------------------------------------------------------------------
-       3. LIQUID MOBILE BOTTOM DOCK SYNC
+       3. EXECUTIVE AI NEURAL CONSTELLATION BACKGROUND (DESKTOP + MOBILE LIGHT)
+       ------------------------------------------------------------------------ */
+    function initAmbientNeuralCanvas() {
+        if (reduceMotion()) return;
+        const canvas = document.getElementById('ambient-neural-canvas');
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return;
+
+        let width = window.innerWidth;
+        let height = window.innerHeight;
+        let lowPower = window.innerWidth < 1024 || window.matchMedia('(pointer: coarse)').matches;
+        let nodes = [];
+        let rafId = 0;
+        const mouse = { x: -9999, y: -9999, active: false };
+
+        function buildNodes() {
+            const count = lowPower ? 20 : 48;
+            nodes = Array.from({ length: count }, (_, idx) => ({
+                x: Math.random() * width,
+                y: Math.random() * height,
+                vx: (Math.random() - 0.5) * (lowPower ? 0.22 : 0.34),
+                vy: (Math.random() - 0.5) * (lowPower ? 0.22 : 0.34),
+                r: 1.1 + Math.random() * 1.6,
+                tone: idx % 5 === 0 ? 'amber' : (idx % 7 === 0 ? 'teal' : 'cyan'),
+                phase: Math.random() * Math.PI * 2
+            }));
+        }
+
+        function resize() {
+            lowPower = window.innerWidth < 1024 || window.matchMedia('(pointer: coarse)').matches;
+            const dpr = Math.min(window.devicePixelRatio || 1, lowPower ? 1.2 : 1.6);
+            width = window.innerWidth;
+            height = window.innerHeight;
+            canvas.width = Math.floor(width * dpr);
+            canvas.height = Math.floor(height * dpr);
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            if (!nodes.length || Math.abs(nodes.length - (lowPower ? 20 : 48)) > 5) {
+                buildNodes();
+            }
+        }
+
+        resize();
+        window.addEventListener('resize', resize, { passive: true });
+
+        if (!lowPower) {
+            window.addEventListener('pointermove', (e) => {
+                if (e.pointerType !== 'mouse') return;
+                mouse.x = e.clientX;
+                mouse.y = e.clientY;
+                mouse.active = true;
+            }, { passive: true });
+            document.addEventListener('mouseleave', () => {
+                mouse.active = false;
+            }, { passive: true });
+        }
+
+        function tick(now) {
+            if (document.hidden) {
+                rafId = requestAnimationFrame(tick);
+                return;
+            }
+
+            ctx.clearRect(0, 0, width, height);
+            const isLight = document.body.classList.contains('theme-light');
+            const linkDist = lowPower ? 125 : 155;
+            const linkDistSq = linkDist * linkDist;
+            const t = now * 0.0012;
+
+            for (let i = 0; i < nodes.length; i++) {
+                const n = nodes[i];
+                n.x += n.vx;
+                n.y += n.vy;
+
+                if (n.x < -20) n.x = width + 20;
+                if (n.x > width + 20) n.x = -20;
+                if (n.y < -20) n.y = height + 20;
+                if (n.y > height + 20) n.y = -20;
+
+                if (!lowPower && mouse.active) {
+                    const dx = mouse.x - n.x;
+                    const dy = mouse.y - n.y;
+                    const d2 = dx * dx + dy * dy;
+                    if (d2 < 32000 && d2 > 400) {
+                        n.x += dx * 0.0014;
+                        n.y += dy * 0.0014;
+                    }
+                }
+            }
+
+            // Draw neural constellation links
+            ctx.lineWidth = 0.85;
+            for (let i = 0; i < nodes.length; i++) {
+                const a = nodes[i];
+                for (let j = i + 1; j < nodes.length; j++) {
+                    const b = nodes[j];
+                    const dx = a.x - b.x;
+                    const dy = a.y - b.y;
+                    const d2 = dx * dx + dy * dy;
+                    if (d2 < linkDistSq) {
+                        const proximity = 1 - Math.sqrt(d2) / linkDist;
+                        let alpha = proximity * (isLight ? 0.14 : 0.22);
+                        if (!lowPower && mouse.active) {
+                            const mx = (a.x + b.x) * 0.5 - mouse.x;
+                            const my = (a.y + b.y) * 0.5 - mouse.y;
+                            if (mx * mx + my * my < 36000) alpha *= 1.8;
+                        }
+                        ctx.strokeStyle = isLight
+                            ? `rgba(3, 105, 161, ${alpha.toFixed(3)})`
+                            : `rgba(56, 189, 248, ${alpha.toFixed(3)})`;
+                        ctx.beginPath();
+                        ctx.moveTo(a.x, a.y);
+                        ctx.lineTo(b.x, b.y);
+                        ctx.stroke();
+                    }
+                }
+            }
+
+            // Draw luminous nodes
+            for (let i = 0; i < nodes.length; i++) {
+                const n = nodes[i];
+                const pulse = 0.55 + 0.45 * Math.sin(t * 2 + n.phase);
+                const alpha = (isLight ? 0.35 : 0.55) * pulse;
+                if (n.tone === 'amber') {
+                    ctx.fillStyle = isLight ? `rgba(234, 88, 12, ${alpha})` : `rgba(245, 158, 11, ${alpha})`;
+                } else if (n.tone === 'teal') {
+                    ctx.fillStyle = isLight ? `rgba(5, 150, 105, ${alpha})` : `rgba(52, 211, 153, ${alpha})`;
+                } else {
+                    ctx.fillStyle = isLight ? `rgba(3, 105, 161, ${alpha})` : `rgba(56, 189, 248, ${alpha})`;
+                }
+                ctx.beginPath();
+                ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            rafId = requestAnimationFrame(tick);
+        }
+
+        rafId = requestAnimationFrame(tick);
+    }
+
+    /* ------------------------------------------------------------------------
+       4. LIQUID MOBILE BOTTOM DOCK SYNC
        ------------------------------------------------------------------------ */
     function syncMobileDock(activeChapterId) {
         const dock = document.getElementById('mobileLiquidDock');
@@ -197,6 +339,7 @@ window.TPL.Effects = (function () {
     }
 
     function init() {
+        initAmbientNeuralCanvas();
         initTiltGlowCards();
         initGlowingRibbonCursor();
     }
