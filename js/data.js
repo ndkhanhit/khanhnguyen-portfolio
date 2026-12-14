@@ -433,9 +433,9 @@ window.TPL.DATA = {
             zh: '阮维庆 · Endava 软件工程师 · 7+ 年经验'
         },
         'hero.status': {
-            vi: 'Software Engineer @ Endava Vietnam · TP.HCM & ĐBSCL',
-            en: 'Software Engineer @ Endava Vietnam · HCMC & Mekong Delta',
-            zh: 'Endava 越南软件工程师 · 胡志明市 & 湄公河三角洲'
+            vi: 'Software Engineer @ Endava · TP.HCM & ĐBSCL',
+            en: 'Software Engineer @ Endava · HCMC & Mekong Delta',
+            zh: 'Endava 软件工程师 · 胡志明市 & 湄公河三角洲'
         },
         'hero.displayName': {
             vi: 'Nguyễn Duy Khánh',
@@ -463,8 +463,8 @@ window.TPL.DATA = {
             zh: '联系与合作'
         },
         'hero.loc': {
-            vi: 'TP. Hồ Chí Minh · Việt Nam',
-            en: 'Ho Chi Minh City · Vietnam',
+            vi: 'TP.HCM · Việt Nam',
+            en: 'HCMC · Vietnam',
             zh: '越南 · 胡志明市'
         },
         'hero.badge1': {
