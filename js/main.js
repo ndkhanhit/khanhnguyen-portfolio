@@ -59,7 +59,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         const mobileDevice = window.matchMedia('(max-width: 767px), (pointer: coarse)').matches;
-        const duration = mobileDevice ? 750 : 1500;
+        const duration = mobileDevice ? 500 : 850;
         const startTime = performance.now();
         // Ease in-out so the count starts gently, speeds up, then settles on 100
         const ease = t => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
@@ -144,6 +144,9 @@ document.addEventListener('DOMContentLoaded', () => {
         }
         if (window.TPL.AfterSpace) {
             window.TPL.AfterSpace.refresh();
+        }
+        if (window.TPL.Effects && window.TPL.Effects.refreshHeroRoles) {
+            window.TPL.Effects.refreshHeroRoles();
         }
 
         bindMagneticElements();

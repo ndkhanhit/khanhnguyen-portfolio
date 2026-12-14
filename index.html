@@ -220,28 +220,136 @@
     <main id="smooth-content" class="relative z-10 pt-20 overflow-x-clip">
 
         <!-- ================================================================
-             00 — INTRODUCTION (#home): scroll-driven 3D road + pages (js/road-intro.js)
-             data-ri-from / data-ri-to = scroll progress (0..1) where each page enters / leaves.
+             00 — FLAGSHIP EXECUTIVE SPLIT-SCREEN HERO (#home)
              ================================================================ -->
-        <section id="home" class="road-intro" aria-label="Giới thiệu">
+        <section id="home" class="flagship-hero relative" aria-label="Giới thiệu">
+            <div class="flagship-hero__container max-w-[1440px] mx-auto px-5 sm:px-10 lg:px-16">
+                <div class="flagship-hero__grid">
+
+                    <!-- Left Column: Brand Positioning, Animated Role, CTAs & Impact Metrics -->
+                    <div class="flagship-hero__copy">
+                        <div class="hero-status-pill">
+                            <span class="hero-status-dot" aria-hidden="true"></span>
+                            <span data-i18n="hero.status">Software Engineer @ Endava Vietnam · TP.HCM &amp; ĐBSCL</span>
+                        </div>
+
+                        <h1 class="flagship-hero__name" data-i18n="hero.displayName">Nguyễn Duy Khánh</h1>
+
+                        <div class="flagship-hero__role-wrap" aria-live="polite">
+                            <span class="flagship-hero__role-prefix" aria-hidden="true">&gt;_</span>
+                            <span id="heroRoleRotator" class="flagship-hero__role-text">Full-Stack Software Engineer</span>
+                            <span class="flagship-hero__role-cursor" aria-hidden="true"></span>
+                        </div>
+
+                        <p class="flagship-hero__lead" data-i18n="hero.summary">
+                            Hơn 7 năm phát triển phần mềm doanh nghiệp tại Endava, chuyên sâu Full-Stack, AI Workflow Automation &amp; Edge-AI ứng dụng cho y tế và nông nghiệp ĐBSCL.
+                        </p>
+
+                        <!-- Primary & Secondary CTAs -->
+                        <div class="flagship-hero__ctas">
+                            <a href="#projects" class="hero-cta-primary magnetic-el" data-cursor-label="EXPLORE">
+                                <span data-i18n="hero.ctaProjects">Khám phá 6 Dự án Live</span>
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                            </a>
+                            <a href="#contact" class="hero-cta-secondary magnetic-el" data-cursor-label="CONNECT">
+                                <span data-i18n="hero.ctaContact">Liên hệ &amp; Hợp tác</span>
+                            </a>
+                        </div>
+
+                        <!-- Quick Social & Credential Pills -->
+                        <div class="flagship-hero__socials">
+                            <a href="https://www.linkedin.com/in/khanhnguyen-it/" target="_blank" rel="noopener noreferrer" class="hero-social-pill" data-cursor-label="LINKEDIN ↗">LinkedIn ↗</a>
+                            <a href="https://github.com/ndkhanhit" target="_blank" rel="noopener noreferrer" class="hero-social-pill" data-cursor-label="GITHUB ↗">GitHub @ndkhanhit ↗</a>
+                            <a href="https://www.facebook.com/duykhanhit15/" target="_blank" rel="noopener noreferrer" class="hero-social-pill" data-cursor-label="SOCIAL ↗">Facebook ↗</a>
+                            <a href="docs/Hai_chung_nhan_CV_S3_2026_A4.pdf" target="_blank" rel="noopener noreferrer" class="hero-social-pill hero-social-pill--accent" data-cursor-label="PDF ↗">CV-S3 2026 Cert ↗</a>
+                        </div>
+
+                        <!-- High-Contrast 4-Metric Impact Bar -->
+                        <div class="flagship-metrics" aria-label="Thành tựu nổi bật">
+                            <div class="flagship-metric">
+                                <strong>7+</strong>
+                                <span data-i18n="metric.m1">Năm tại Endava</span>
+                            </div>
+                            <div class="flagship-metric">
+                                <strong>4 → 12</strong>
+                                <span data-i18n="metric.m2">Mở rộng đội ngũ</span>
+                            </div>
+                            <div class="flagship-metric">
+                                <strong>2</strong>
+                                <span data-i18n="metric.m3">Bài báo CV-S3 2026</span>
+                            </div>
+                            <div class="flagship-metric">
+                                <strong>6+</strong>
+                                <span data-i18n="metric.m4">Dự án &amp; Live Demo</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Studio-Lit Executive Portrait with Animated Glow Border & Floating Badges -->
+                    <div class="flagship-hero__visual">
+                        <div class="hero-portrait-stage">
+                            <div class="hero-portrait-halo" aria-hidden="true"></div>
+                            <div class="hero-portrait-ring">
+                                <div class="hero-portrait-inner">
+                                    <img src="images/gallery/portrait-main.jpg"
+                                         alt="Nguyễn Duy Khánh — Software Engineer @ Endava Vietnam"
+                                         class="hero-portrait-img previewable-img"
+                                         data-cursor-label="INSPECT" />
+                                    <div class="hero-portrait-overlay">
+                                        <span class="hero-portrait-tag">DUYKHANH.CV</span>
+                                        <span class="hero-portrait-loc" data-i18n="hero.loc">TP. Hồ Chí Minh · Việt Nam</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 3 Floating Glass Credential Badges -->
+                            <div class="hero-float-badge hero-float-badge--tl">
+                                <span class="badge-spark" aria-hidden="true">✦</span>
+                                <div>
+                                    <strong>Endava Vietnam</strong>
+                                    <span data-i18n="hero.badge1">7+ năm kỹ thuật phần mềm</span>
+                                </div>
+                            </div>
+                            <div class="hero-float-badge hero-float-badge--tr">
+                                <span class="badge-spark badge-spark--amber" aria-hidden="true">✦</span>
+                                <div>
+                                    <strong>CV-S3 2026 · Springer</strong>
+                                    <span data-i18n="hero.badge2">2 công bố khoa học quốc tế</span>
+                                </div>
+                            </div>
+                            <div class="hero-float-badge hero-float-badge--bl">
+                                <span class="badge-spark badge-spark--teal" aria-hidden="true">✦</span>
+                                <div>
+                                    <strong>Google Gemini · PSM</strong>
+                                    <span data-i18n="hero.badge3">AI &amp; Scrum Certified</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Infinite Tech & Expertise Marquee -->
+            <div class="hero-marquee" aria-label="Công nghệ & Chuyên môn">
+                <div class="hero-marquee__track">
+                    <span>Python</span><span>TypeScript</span><span>Java</span><span>C#</span><span>Power Automate</span><span>PowerApps</span><span>Edge-AI</span><span>Hybrid GraphRAG</span><span>YOLO11n</span><span>PostgreSQL / PostGIS</span><span>CI/CD</span><span>Scrum PSM</span><span>Action Learning Coach</span>
+                    <span aria-hidden="true">Python</span><span aria-hidden="true">TypeScript</span><span aria-hidden="true">Java</span><span aria-hidden="true">C#</span><span aria-hidden="true">Power Automate</span><span aria-hidden="true">PowerApps</span><span aria-hidden="true">Edge-AI</span><span aria-hidden="true">Hybrid GraphRAG</span><span aria-hidden="true">YOLO11n</span><span aria-hidden="true">PostgreSQL / PostGIS</span><span aria-hidden="true">CI/CD</span><span aria-hidden="true">Scrum PSM</span><span aria-hidden="true">Action Learning Coach</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================
+             00B — INTERACTIVE 3D STORY JOURNEY (#journey): js/road-intro.js
+             ================================================================ -->
+        <section id="journey" class="road-intro" aria-label="Hành trình tương tác 3D">
             <div id="about" class="road-intro__anchor" aria-hidden="true"></div>
             <div class="road-intro__stage">
                 <canvas class="road-intro__canvas" aria-hidden="true"></canvas>
                 <div class="road-intro__scrim" aria-hidden="true"></div>
 
                 <div class="ri-block ri-center ri-b0" data-ri-from="-1" data-ri-to="0.044">
-                    <div class="hero-identity-pill">
-                        <img src="images/gallery/portrait-main.jpg" alt="Nguyễn Duy Khánh" class="hero-identity-avatar previewable-img" data-cursor-label="INSPECT" />
-                        <span class="hero-identity-dot" aria-hidden="true"></span>
-                        <span class="hero-identity-text" data-i18n="hero.badge">Nguyễn Duy Khánh · Software Engineer @ Endava · 7+ năm</span>
-                    </div>
-                    <h1 class="ri-title ri-title--xl" data-ri-split data-i18n-html="intro.title">Từ dữ liệu đời thực,<br>đến những <em>hệ thống AI hữu ích.</em></h1>
-                    <div class="hero-metrics-strip" aria-label="Thành tựu nổi bật">
-                        <div class="hero-metric"><strong>7+</strong><span data-i18n="metric.m1">Năm tại Endava</span></div>
-                        <div class="hero-metric"><strong>4 → 12</strong><span data-i18n="metric.m2">Mở rộng đội ngũ</span></div>
-                        <div class="hero-metric"><strong>2</strong><span data-i18n="metric.m3">Bài báo CV-S3 2026</span></div>
-                        <div class="hero-metric"><strong>10+</strong><span data-i18n="metric.m4">Dự án &amp; Live Demo</span></div>
-                    </div>
+                    <h2 class="ri-title ri-title--xl" data-ri-split data-i18n-html="intro.title">Từ dữ liệu đời thực,<br>đến những <em>hệ thống AI hữu ích.</em></h2>
                 </div>
 
                 <div class="ri-block ri-side ri-b1" data-ri-from="0.07" data-ri-to="0.176">

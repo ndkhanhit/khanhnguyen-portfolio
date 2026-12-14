@@ -338,14 +338,54 @@ window.TPL.Effects = (function () {
         });
     }
 
+    /* ------------------------------------------------------------------------
+       5. ANIMATED HERO ROLE ROTATOR (TRILINGUAL VI / EN / ZH)
+       ------------------------------------------------------------------------ */
+    let roleTimer = 0;
+    let roleIdx = 0;
+
+    function startHeroRoleRotator() {
+        const el = document.getElementById('heroRoleRotator');
+        const DATA = window.TPL.DATA;
+        if (!el || !DATA || !DATA.heroRoles) return;
+
+        function getList() {
+            const lang = document.documentElement.dataset.lang || 'vi';
+            return DATA.heroRoles[lang] || DATA.heroRoles.vi;
+        }
+
+        function setImmediate() {
+            const list = getList();
+            roleIdx = roleIdx % list.length;
+            el.textContent = list[roleIdx];
+        }
+
+        setImmediate();
+        if (reduceMotion()) return;
+
+        clearInterval(roleTimer);
+        roleTimer = setInterval(() => {
+            if (document.hidden) return;
+            const list = getList();
+            el.classList.add('is-switching');
+            setTimeout(() => {
+                roleIdx = (roleIdx + 1) % list.length;
+                el.textContent = list[roleIdx];
+                el.classList.remove('is-switching');
+            }, 220);
+        }, 3200);
+    }
+
     function init() {
         initAmbientNeuralCanvas();
         initTiltGlowCards();
         initGlowingRibbonCursor();
+        startHeroRoleRotator();
     }
 
     return {
         init,
-        syncMobileDock
+        syncMobileDock,
+        refreshHeroRoles: startHeroRoleRotator
     };
 })();

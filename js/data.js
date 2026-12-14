@@ -24,6 +24,27 @@ window.TPL.DATA = {
         dossier: "https://drive.google.com/file/d/1a6HCR1lWnjlL4K9vbHwbgXV5tXIhXwOa/view"
     },
 
+    heroRoles: {
+        vi: [
+            "Full-Stack Software Engineer",
+            "AI & Workflow Automation Architect",
+            "Tác giả chính CV-S3 2026 (Springer)",
+            "Tech Leader · Mở rộng đội ngũ 4 → 12"
+        ],
+        en: [
+            "Full-Stack Software Engineer",
+            "AI & Workflow Automation Architect",
+            "CV-S3 2026 First Author (Springer)",
+            "Tech Leader · Scaled Team 4 → 12"
+        ],
+        zh: [
+            "全栈软件工程师 @ Endava",
+            "AI 与流程自动化架构师",
+            "CV-S3 2026 国际会议第一作者 (Springer)",
+            "技术团队管理者 · 团队规模 4 → 12"
+        ]
+    },
+
     chapters: [
         { id: "home", code: "CH.00", labelVi: "Giới thiệu", labelEn: "Introduction", labelZh: "简介" },
         { id: "publications", code: "CH.01", labelVi: "Nghiên cứu", labelEn: "Research", labelZh: "学术研究" },
@@ -350,6 +371,51 @@ window.TPL.DATA = {
             vi: 'Nguyễn Duy Khánh · Software Engineer @ Endava · 7+ năm',
             en: 'Nguyen Duy Khanh · Software Engineer @ Endava · 7+ yrs',
             zh: '阮维庆 · Endava 软件工程师 · 7+ 年经验'
+        },
+        'hero.status': {
+            vi: 'Software Engineer @ Endava Vietnam · TP.HCM & ĐBSCL',
+            en: 'Software Engineer @ Endava Vietnam · HCMC & Mekong Delta',
+            zh: 'Endava 越南软件工程师 · 胡志明市 & 湄公河三角洲'
+        },
+        'hero.displayName': {
+            vi: 'Nguyễn Duy Khánh',
+            en: 'Nguyen Duy Khanh',
+            zh: '阮维庆 · Khánh Nguyễn'
+        },
+        'hero.summary': {
+            vi: 'Hơn 7 năm phát triển phần mềm doanh nghiệp tại Endava, chuyên sâu Full-Stack, AI Workflow Automation & Edge-AI ứng dụng cho y tế và nông nghiệp ĐBSCL.',
+            en: '7+ years of enterprise software engineering at Endava — specializing in Full-Stack development, AI Workflow Automation, and applied Edge-AI for healthcare & agriculture.',
+            zh: '深耕 Endava 企业级软件工程 7+ 年，专注全栈开发、AI 流程自动化，以及面向智慧医疗与农业的边缘 AI 应用研究。'
+        },
+        'hero.ctaProjects': {
+            vi: 'Khám phá 6 Dự án Live',
+            en: 'Explore 6 Live Projects',
+            zh: '探索 6 个线上项目'
+        },
+        'hero.ctaContact': {
+            vi: 'Liên hệ & Hợp tác',
+            en: 'Connect & Collaborate',
+            zh: '联系与合作'
+        },
+        'hero.loc': {
+            vi: 'TP. Hồ Chí Minh · Việt Nam',
+            en: 'Ho Chi Minh City · Vietnam',
+            zh: '越南 · 胡志明市'
+        },
+        'hero.badge1': {
+            vi: '7+ năm kỹ thuật phần mềm',
+            en: '7+ yrs software engineering',
+            zh: '7+ 年软件工程经验'
+        },
+        'hero.badge2': {
+            vi: '2 công bố khoa học quốc tế',
+            en: '2 international publications',
+            zh: '2 篇国际会议论文'
+        },
+        'hero.badge3': {
+            vi: 'AI & Scrum Certified',
+            en: 'AI & Scrum Certified',
+            zh: 'AI 与敏捷 Scrum 认证'
         },
         'metric.m1': { vi: 'Năm tại Endava', en: 'Years @ Endava', zh: 'Endava 年资' },
         'metric.m2': { vi: 'Mở rộng đội ngũ', en: 'Team Scaled', zh: '团队规模扩张' },
