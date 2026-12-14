@@ -7,8 +7,8 @@
  * ============================================================================
  */
 (function () {
-    // Optional: set your own Cloudflare Worker proxy URL here to enable keyless DeepSeek/OpenRouter AI for all visitors!
-    const WORKER_PROXY_URL = '';
+    // Cloudflare Worker Proxy (Gemini 2.5 Flash Free Tier — API key securely hidden in Worker Secret)
+    const WORKER_PROXY_URL = 'https://duykhanh-student-ai.nthinh1510.workers.dev';
 
     const I18N = {
         'nav.back': { vi: '← duykhanh.cv', en: '← duykhanh.cv', zh: '← duykhanh.cv' },
@@ -796,7 +796,7 @@
 
         const cfg = getAiConfig();
         if (WORKER_PROXY_URL || cfg.key) {
-            const loading = appendMsg('<em>⏳ Đang hỏi DeepSeek AI...</em>', 'bot');
+            const loading = appendMsg('<em>⏳ Đang suy nghĩ với Gemini AI...</em>', 'bot');
             try {
                 const reply = await askLiveAi(clean);
                 loading.innerHTML = reply;
