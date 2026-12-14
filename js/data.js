@@ -139,20 +139,52 @@ window.TPL.DATA = {
         {
             id: "project-04",
             index: "04",
-            type: "TELEMETRY · DASHBOARD",
-            typeEn: "TELEMETRY · DASHBOARD",
-            typeZh: "实时监控 · 仪表盘",
-            title: "Pulse Board",
-            image: "images/projects/pulse-board.jpg",
-            description: "Bảng điều khiển theo dõi chỉ số thời gian thực, telemetry và trạng thái vận hành hệ thống được xây dựng bằng JavaScript thuần.",
-            descriptionEn: "Personal real-time metrics, telemetry, and operational status dashboard engineered with vanilla JavaScript.",
-            descriptionZh: "使用原生 JavaScript 构建的实时指标、遥测与系统状态监控仪表盘。",
-            tags: ["JavaScript", "Dashboard", "Telemetry", "Metrics"],
-            url: "https://github.com/ndkhanhit/pulse-board",
-            demoUrl: "https://ndkhanhit.github.io/pulse-board/",
-            summaryVi: "Dashboard gọn nhẹ theo dõi chỉ số vận hành, trạng thái dịch vụ và hiệu năng theo thời gian thực với giao diện rõ ràng, tốc độ phản hồi cao.",
-            summaryEn: "Lightweight real-time metrics and telemetry dashboard designed for crisp visibility into operational status and personal KPIs.",
-            summaryZh: "轻量高响应的实时遥测仪表盘，清晰呈现核心运行指标与服务状态。"
+            type: "AGRITECH · CHUYỂN ĐỔI SỐ",
+            typeEn: "AGRITECH · DIGITAL PLATFORM",
+            typeZh: "农业科技 · 数字化平台",
+            title: "MEGA CROP-COOP",
+            image: "images/projects/mega-crop-coop.jpg",
+            description: "Nền tảng số hóa nông nghiệp, dữ liệu không gian PostgreSQL/PostGIS và trợ lý ảo AI hỗ trợ vận hành hợp tác xã tại Tây Ninh.",
+            descriptionEn: "Agricultural digital transformation platform combining PostgreSQL/PostGIS spatial data and an AI assistant for cooperatives in Tay Ninh.",
+            descriptionZh: "结合 PostgreSQL/PostGIS 空间数据与 AI 助手的智慧农业数字化平台，助力西宁省农业合作社运营升级。",
+            tags: ["AgriTech", "PostGIS", "AI Assistant", "Full-Stack"],
+            url: "https://github.com/ndkhanhit/khanhnguyen-portfolio",
+            linkLabelVi: "Hồ sơ dự án",
+            linkLabelEn: "Case Study",
+            linkLabelZh: "项目详情",
+            localSummaryVi: `
+                <h4>Tổng quan dự án MEGA CROP-COOP</h4>
+                <p><strong>Phạm vi:</strong> Khảo sát, tư vấn kỹ thuật và triển khai nền tảng số hóa nông nghiệp cùng trợ lý AI phục vụ cộng đồng hợp tác xã tại Tây Ninh.</p>
+                <h4>Kiến trúc hệ thống</h4>
+                <p><code>Dữ liệu hợp tác xã &amp; vùng trồng → PostgreSQL / PostGIS → Trợ lý ảo AI → Dashboard vận hành &amp; Báo cáo thực địa</code></p>
+                <h4>Điểm nổi bật</h4>
+                <ul>
+                    <li>Quản lý dữ liệu vùng trồng theo không gian địa lý kết hợp báo cáo vận hành trực quan.</li>
+                    <li>Tích hợp trợ lý AI hỗ trợ tra cứu quy trình kỹ thuật và tư vấn canh tác nhanh tại thực địa.</li>
+                </ul>
+            `,
+            localSummaryEn: `
+                <h4>MEGA CROP-COOP Overview</h4>
+                <p><strong>Scope:</strong> Field discovery, technical consulting, and deployment of a digital agriculture platform and AI assistant for cooperatives in Tay Ninh.</p>
+                <h4>System Pipeline</h4>
+                <p><code>Cooperative &amp; Crop Data → PostgreSQL / PostGIS → AI Assistant → Operations Dashboard &amp; Field Reporting</code></p>
+                <h4>Highlights</h4>
+                <ul>
+                    <li>Spatial crop &amp; cooperative data management paired with actionable operations dashboards.</li>
+                    <li>AI assistant for rapid agronomic knowledge lookup and cooperative workflow support.</li>
+                </ul>
+            `,
+            localSummaryZh: `
+                <h4>MEGA CROP-COOP 项目概述</h4>
+                <p><strong>范围：</strong>面向越南西宁省农业合作社开展实地调研、技术咨询，并落地智慧农业数字化平台与 AI 助手。</p>
+                <h4>系统架构</h4>
+                <p><code>合作社与种植区数据 → PostgreSQL / PostGIS → AI 助手 → 运营仪表盘与实地报表</code></p>
+                <h4>核心亮点</h4>
+                <ul>
+                    <li>融合空间地理数据管理与可视化运营看板，提升合作社协同效率。</li>
+                    <li>内置 AI 助手，支持田间农技知识快速检索与决策辅助。</li>
+                </ul>
+            `
         },
         {
             id: "project-05",
