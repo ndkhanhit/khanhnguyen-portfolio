@@ -3829,13 +3829,12 @@ button:focus-visible {
 
 .contact-grid-4 {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 18px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
 }
 
 @media (max-width: 1120px) {
-    .press-grid,
-    .contact-grid-4 {
+    .press-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
