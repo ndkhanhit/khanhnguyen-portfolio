@@ -348,42 +348,46 @@ document.addEventListener('DOMContentLoaded', () => {
     let scrollTicking = false;
 
     function cacheSectionMetrics() {
-        const scrollY = window.pageYOffset || document.documentElement.scrollTop || 0;
         cachedMaxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-        cachedSections = sections.map(sec => {
-            const rect = sec.getBoundingClientRect();
-            const top = rect.top + scrollY;
-            return {
-                id: sec.getAttribute('id'),
-                top,
-                bottom: top + rect.height
-            };
-        });
     }
+
+    const NAV_FALLBACK_MAP = {
+        about: 'home',
+        services: 'contact'
+    };
 
     function updateActiveSectionOnScroll() {
         scrollTicking = false;
         const scrollY = window.pageYOffset || document.documentElement.scrollTop || 0;
+        cachedMaxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
         const pct = Math.max(0, Math.min(1, scrollY / cachedMaxScroll));
 
         if (scrollProgressBar) {
             scrollProgressBar.style.transform = `scaleX(${pct.toFixed(3)})`;
         }
 
+        // Probe line at 32% of viewport height — reads live rect so lazy images & iOS WebView never drift
+        const probeViewportY = window.innerHeight * 0.32;
         let currentId = 'home';
-        const probeY = scrollY + window.innerHeight * 0.35;
-        for (let i = 0; i < cachedSections.length; i++) {
-            if (probeY >= cachedSections[i].top) currentId = cachedSections[i].id;
+        for (let i = 0; i < sections.length; i++) {
+            const rect = sections[i].getBoundingClientRect();
+            if (rect.top <= probeViewportY) {
+                currentId = sections[i].getAttribute('id') || currentId;
+            }
+        }
+        // If scrolled right to the bottom of the page, highlight contact
+        if (window.innerHeight + scrollY >= document.documentElement.scrollHeight - 40) {
+            currentId = 'contact';
         }
 
-        // Only touch DOM attributes/classes when active chapter actually changes
         if (currentId !== lastActiveChapterId) {
             lastActiveChapterId = currentId;
             document.body.setAttribute('data-active-chapter', currentId);
 
+            const navTargetId = NAV_FALLBACK_MAP[currentId] || currentId;
             for (let i = 0; i < navLinks.length; i++) {
                 const link = navLinks[i];
-                link.classList.toggle('is-active', link.getAttribute('href') === `#${currentId}`);
+                link.classList.toggle('is-active', link.getAttribute('href') === `#${navTargetId}`);
             }
 
             if (DATA && DATA.chapters) {

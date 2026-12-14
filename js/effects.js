@@ -328,12 +328,24 @@ window.TPL.Effects = (function () {
     /* ------------------------------------------------------------------------
        4. LIQUID MOBILE BOTTOM DOCK SYNC
        ------------------------------------------------------------------------ */
+    const DOCK_SECTION_MAP = {
+        home: 'home',
+        about: 'home',
+        publications: 'publications',
+        projects: 'projects',
+        activities: 'activities',
+        awards: 'activities',
+        services: 'contact',
+        contact: 'contact'
+    };
+
     function syncMobileDock(activeChapterId) {
         const dock = document.getElementById('mobileLiquidDock');
         if (!dock) return;
+        const mapped = DOCK_SECTION_MAP[activeChapterId] || activeChapterId;
         const links = dock.querySelectorAll('.mobile-dock__item');
         links.forEach((link) => {
-            const target = link.getAttribute('href') === `#${activeChapterId}`;
+            const target = link.getAttribute('href') === `#${mapped}`;
             link.classList.toggle('is-active', target);
         });
     }

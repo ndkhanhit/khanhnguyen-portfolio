@@ -3988,11 +3988,7 @@ body.theme-light .conduit-card::after {
         display: none !important;
     }
 
-    /* Smooth 60fps mobile scroll: skip off-screen layout/paint */
-    .chapter-section {
-        content-visibility: auto;
-        contain-intrinsic-size: 1px 650px;
-    }
+    /* Keep true section heights so iOS/Zalo scroll-spy & anchor jumps are 100% accurate */
 
     /* Crisp native tap feedback on mobile cards */
     .project-card:active,
