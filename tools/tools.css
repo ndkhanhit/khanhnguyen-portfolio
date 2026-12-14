@@ -674,3 +674,38 @@ body.theme-dark .field select option { background: #0c172c; color: #f4f6fb; }
     .exam-grid { grid-template-columns: 1fr; }
     .exam-targets { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+
+/* Custom Inline Form, AI Config & Feedback Card */
+.mb-16 { margin-bottom: 16px; }
+.custom-inline-form {
+    display: flex;
+    gap: 8px;
+}
+.custom-inline-form input {
+    flex: 1;
+    padding: 9px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--subtle);
+    font-size: 13px;
+    outline: none;
+}
+.custom-inline-form input:focus { border-color: var(--accent); }
+.ai-config-box {
+    padding: 16px;
+    border-radius: 14px;
+    border: 1px dashed var(--border-accent);
+    background: var(--subtle);
+    margin-bottom: 14px;
+}
+.feedback-card {
+    border-top: 2px solid var(--teal);
+}
+.agu-check-del {
+    margin-left: auto;
+    color: var(--muted);
+    font-size: 14px;
+    padding: 0 6px;
+}
+.agu-check-del:hover { color: #fb7185; }
