@@ -8,8 +8,8 @@
    ============================================================================ */
 
 :root {
-    --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-    --font-display: 'Space Grotesk', 'Plus Jakarta Sans', sans-serif;
+    --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif;
+    --font-display: 'Space Grotesk', 'Plus Jakarta Sans', 'PingFang SC', 'Microsoft YaHei', sans-serif;
     --font-serif: 'Newsreader', 'Instrument Serif', Georgia, serif;
     --font-mono: 'JetBrains Mono', monospace;
 
@@ -3847,5 +3847,239 @@ button:focus-visible {
     .project-card__foot {
         flex-direction: column;
         align-items: flex-start;
+    }
+}
+
+
+/* ============================================================================
+   CODING STELLA EFFECTS + SMOOTH MOBILE ARCHITECTURE
+   1. Kinetic Morph Preloader Reticle
+   2. 3D Tilt & Liquid Specular Sheen (Desktop) + Crisp Touch Feedback (Mobile)
+   3. Glowing Ribbon Cursor Canvas (Desktop Only)
+   4. Liquid Glass Mobile Bottom Navigation Dock (<= 1024px)
+   ============================================================================ */
+
+/* 1. Kinetic Morph Loader Reticle */
+.km-stage-wrapper {
+    position: relative;
+    width: 62px;
+    height: 62px;
+    margin: 0 auto 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.km-reticle {
+    position: absolute;
+    width: 11px;
+    height: 11px;
+    border-color: var(--accent-primary);
+    opacity: 0.72;
+}
+.km-reticle-tl { top: 0; left: 0; border-top-width: 2px; border-left-width: 2px; }
+.km-reticle-tr { top: 0; right: 0; border-top-width: 2px; border-right-width: 2px; }
+.km-reticle-bl { bottom: 0; left: 0; border-bottom-width: 2px; border-left-width: 2px; }
+.km-reticle-br { bottom: 0; right: 0; border-bottom-width: 2px; border-right-width: 2px; }
+
+.km-stage {
+    width: 34px;
+    height: 34px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 5px;
+    animation: kmRotate 2.8s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+.km-tile {
+    border-radius: 4px;
+    background: var(--accent-primary);
+    animation: kmMorph 1.4s ease-in-out infinite alternate;
+}
+.km-tile-2 { background: var(--accent-secondary); animation-delay: 0.2s; }
+.km-tile-3 { background: var(--accent-teal); animation-delay: 0.4s; }
+.km-tile-4 { background: var(--accent-primary); animation-delay: 0.6s; }
+
+@keyframes kmRotate {
+    0%   { transform: rotate(0deg) scale(1); }
+    50%  { transform: rotate(90deg) scale(0.92); }
+    100% { transform: rotate(180deg) scale(1); }
+}
+
+@keyframes kmMorph {
+    0%   { border-radius: 3px; transform: scale(1); }
+    100% { border-radius: 50%; transform: scale(0.74); }
+}
+
+/* 2. Glowing Ribbon Canvas (Desktop Only) */
+#glow-ribbon-canvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 45;
+}
+
+/* 3. 3D Perspective Tilt & Liquid Specular Sheen (Desktop Mouse) */
+.project-card,
+.award-card,
+.press-card,
+.conduit-card {
+    position: relative;
+    overflow: hidden;
+}
+
+.project-card::after,
+.award-card::after,
+.press-card::after,
+.conduit-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    background: radial-gradient(
+        260px circle at var(--gx, 50%) var(--gy, 50%),
+        rgba(56, 189, 248, 0.16),
+        rgba(245, 158, 11, 0.06) 45%,
+        transparent 72%
+    );
+    transition: opacity 0.28s ease;
+    z-index: 1;
+}
+
+body.theme-light .project-card::after,
+body.theme-light .award-card::after,
+body.theme-light .press-card::after,
+body.theme-light .conduit-card::after {
+    background: radial-gradient(
+        260px circle at var(--gx, 50%) var(--gy, 50%),
+        rgba(3, 105, 161, 0.12),
+        rgba(234, 88, 12, 0.05) 45%,
+        transparent 72%
+    );
+}
+
+@media (hover: hover) and (pointer: fine) and (min-width: 1024px) {
+    .project-card.is-tilting,
+    .award-card.is-tilting,
+    .press-card.is-tilting,
+    .conduit-card.is-tilting {
+        transform: perspective(950px) rotateX(var(--tilt-rx, 0deg)) rotateY(var(--tilt-ry, 0deg)) translateY(-3px);
+        transition: transform 110ms ease-out, border-color 0.25s ease, background-color 0.25s ease;
+        will-change: transform;
+    }
+    .project-card.is-tilting::after,
+    .award-card.is-tilting::after,
+    .press-card.is-tilting::after,
+    .conduit-card.is-tilting::after {
+        opacity: 1;
+    }
+}
+
+/* 4. Mobile Liquid Glass Bottom Navigation Dock */
+.mobile-liquid-dock {
+    display: none;
+}
+
+@media (max-width: 1024px) {
+    #glow-ribbon-canvas {
+        display: none !important;
+    }
+
+    /* Smooth 60fps mobile scroll: skip off-screen layout/paint */
+    .chapter-section {
+        content-visibility: auto;
+        contain-intrinsic-size: 1px 650px;
+    }
+
+    /* Crisp native tap feedback on mobile cards */
+    .project-card:active,
+    .press-card:active,
+    .conduit-card:active,
+    .more-demo-pill:active {
+        transform: scale(0.985);
+        transition: transform 90ms ease-out;
+    }
+
+    .mobile-liquid-dock {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        align-items: center;
+        position: fixed;
+        left: 12px;
+        right: 12px;
+        bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+        z-index: 48;
+        padding: 6px;
+        border-radius: 20px;
+        border: 1px solid var(--border-hairline);
+        background: rgba(8, 15, 29, 0.88);
+        backdrop-filter: blur(14px) saturate(150%);
+        -webkit-backdrop-filter: blur(14px) saturate(150%);
+        box-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.65);
+    }
+
+    body.theme-light .mobile-liquid-dock {
+        background: rgba(255, 253, 248, 0.9);
+        box-shadow: 0 10px 26px -10px rgba(15, 23, 42, 0.18);
+    }
+
+    .mobile-dock__item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 3px;
+        padding: 7px 2px;
+        border-radius: 14px;
+        color: var(--text-secondary);
+        font-size: 10px;
+        font-weight: 600;
+        letter-spacing: 0.01em;
+        transition: color 0.2s ease, background-color 0.2s ease, transform 0.15s ease;
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    .mobile-dock__item.is-active {
+        color: var(--accent-primary);
+        background: rgba(56, 189, 248, 0.14);
+    }
+
+    body.theme-light .mobile-dock__item.is-active {
+        background: rgba(3, 105, 161, 0.11);
+    }
+
+    .mobile-dock__item:active {
+        transform: scale(0.94);
+    }
+
+    .site-footer {
+        padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)) !important;
+    }
+}
+
+@media (max-width: 440px) {
+    .lang-btn {
+        padding-left: 7px;
+        padding-right: 7px;
+        font-size: 11px;
+    }
+    .brand-name {
+        max-width: 115px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .km-stage,
+    .km-tile {
+        animation: none !important;
+    }
+    #glow-ribbon-canvas {
+        display: none !important;
     }
 }

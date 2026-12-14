@@ -224,7 +224,7 @@ window.TPL.AfterSpace = (function () {
             startY = top + span * 0.965;
         }
         const DATA = window.TPL.DATA;
-        const en = document.documentElement.lang === 'en';
+        const lang = document.documentElement.dataset.lang || (document.documentElement.lang === 'en' ? 'en' : (document.documentElement.lang.startsWith('zh') ? 'zh' : 'vi'));
         gates = [];
         gaps = [];
         SECTIONS.forEach((id, i) => {
@@ -243,7 +243,8 @@ window.TPL.AfterSpace = (function () {
                 // Same text as the chapter's own eyebrow, e.g. "01 · Nghiên cứu & công bố"
                 name: (() => {
                     const eb = el.querySelector('.eyebrow [data-i18n]');
-                    return eb ? eb.textContent.trim() : `${String(i + 1).padStart(2, '0')} · ${ch ? (en ? ch.labelEn : ch.labelVi) : ''}`;
+                    const lbl = ch ? (lang === 'en' ? ch.labelEn : (lang === 'zh' ? (ch.labelZh || ch.labelEn) : ch.labelVi)) : '';
+                    return eb ? eb.textContent.trim() : `${String(i + 1).padStart(2, '0')} · ${lbl}`;
                 })(),
                 depth: Math.max(1, (top - gapTop) * K)
             });

@@ -29,22 +29,28 @@ window.TPL.Chapters = (function () {
         observeReveals();
     }
 
+    function pickLang(obj, baseKey, lang) {
+        if (lang === 'en') return obj[`${baseKey}En`] || obj[baseKey] || '';
+        if (lang === 'zh') return obj[`${baseKey}Zh`] || obj[`${baseKey}En`] || obj[baseKey] || '';
+        return obj[`${baseKey}Vi`] || obj[baseKey] || '';
+    }
+
     function renderProjectCards(lang) {
         const grid = document.getElementById('projectGrid');
         const projects = window.TPL.DATA ? window.TPL.DATA.projects : [];
         if (!grid || !projects.length) return;
 
-        const readLabel = lang === 'en' ? 'Read Overview' : 'Xem chi tiết';
-        const gitLabel = lang === 'en' ? 'Open on GitHub' : 'Mở trên GitHub';
-        const demoLabel = lang === 'en' ? 'Live Demo' : 'Xem Demo';
+        const readLabel = lang === 'en' ? 'Read Overview' : (lang === 'zh' ? '查看详情' : 'Xem chi tiết');
+        const gitLabel = lang === 'en' ? 'Open on GitHub' : (lang === 'zh' ? '在 GitHub 打开' : 'Mở trên GitHub');
+        const demoLabel = lang === 'en' ? 'Live Demo' : (lang === 'zh' ? '在线演示' : 'Xem Demo');
         grid.innerHTML = projects.map((project, idx) => {
-            const typeText = lang === 'en' ? project.typeEn : project.type;
-            const descText = lang === 'en' ? project.descriptionEn : project.description;
+            const typeText = pickLang(project, 'type', lang);
+            const descText = pickLang(project, 'description', lang);
             const tagsHtml = project.tags.map(t => `<span>${t}</span>`).join('');
             const isGithub = /github\.com\//i.test(project.url || '');
             const primaryLabel = lang === 'en'
                 ? (project.linkLabelEn || 'GitHub')
-                : (project.linkLabelVi || 'GitHub');
+                : (lang === 'zh' ? (project.linkLabelZh || project.linkLabelEn || 'GitHub') : (project.linkLabelVi || 'GitHub'));
             const demoBtnHtml = project.demoUrl ? `
                     <a class="project-card__link project-card__link--demo"
                        href="${project.demoUrl}"
@@ -93,8 +99,8 @@ window.TPL.Chapters = (function () {
         if (!list || !window.TPL.DATA) return;
 
         list.innerHTML = window.TPL.DATA.awards.map(award => {
-            const titleText = lang === 'en' ? award.titleEn : award.title;
-            const noteText = lang === 'en' ? award.noteEn : award.note;
+            const titleText = pickLang(award, 'title', lang);
+            const noteText = pickLang(award, 'note', lang);
 
             return `
             <article class="award-card" data-reveal>
@@ -163,7 +169,7 @@ window.TPL.Chapters = (function () {
     function openReadme(idx) {
         const project = window.TPL.DATA.projects[idx];
         if (!project || !readmeModal) return;
-        const lang = document.documentElement.lang === 'en' ? 'en' : 'vi';
+        const lang = document.documentElement.dataset.lang || (document.documentElement.lang === 'en' ? 'en' : 'vi');
         const repo = repoFromUrl(project.url);
         const request = ++readmeRequest;
 
@@ -177,10 +183,10 @@ window.TPL.Chapters = (function () {
         readmeBody.scrollTop = 0;
 
         const fileLabelEl = readmeModal.querySelector('.readme-modal__file');
-        const localSummary = lang === 'en' ? project.localSummaryEn : project.localSummaryVi;
+        const localSummary = pickLang(project, 'localSummary', lang);
         if (localSummary || !repo) {
-            if (fileLabelEl) fileLabelEl.textContent = lang === 'en' ? 'PROJECT DOSSIER' : 'HỒ SƠ DỰ ÁN';
-            const fallbackSummary = lang === 'en' ? (project.summaryEn || project.descriptionEn) : (project.summaryVi || project.description);
+            if (fileLabelEl) fileLabelEl.textContent = lang === 'en' ? 'PROJECT DOSSIER' : (lang === 'zh' ? '项目档案' : 'HỒ SƠ DỰ ÁN');
+            const fallbackSummary = pickLang(project, 'summary', lang) || pickLang(project, 'description', lang);
             readmeBody.innerHTML = localSummary || `<p>${fallbackSummary}</p>`;
             return;
         }
@@ -190,7 +196,7 @@ window.TPL.Chapters = (function () {
             readmeBody.innerHTML = readmeCache[repo];
             return;
         }
-        setReadmeState(lang === 'en' ? 'Loading README…' : 'Đang tải README…');
+        setReadmeState(lang === 'en' ? 'Loading README…' : (lang === 'zh' ? '正在加载 README…' : 'Đang tải README…'));
         fetch(`https://api.github.com/repos/${repo}/readme`, { headers: { Accept: 'application/vnd.github.html+json' } })
             .then(res => (res.ok ? res.text() : Promise.reject(res.status)))
             .then(html => {
@@ -199,7 +205,7 @@ window.TPL.Chapters = (function () {
             })
             .catch(() => {
                 if (request !== readmeRequest) return;
-                const fallbackSummary = lang === 'en' ? (project.summaryEn || project.descriptionEn) : (project.summaryVi || project.description);
+                const fallbackSummary = pickLang(project, 'summary', lang) || pickLang(project, 'description', lang);
                 readmeBody.innerHTML = `<p>${fallbackSummary}</p>`;
             });
     }
@@ -207,16 +213,18 @@ window.TPL.Chapters = (function () {
     function fillSideCard(project, lang) {
         if (!readmeSide) return;
         readmeSide.querySelector('.readme-side__num').textContent = project.index;
-        readmeSide.querySelector('.readme-side__type').textContent = lang === 'en' ? project.typeEn : project.type;
+        readmeSide.querySelector('.readme-side__type').textContent = pickLang(project, 'type', lang);
         readmeSide.querySelector('.readme-side__title').textContent = project.title;
-        readmeSide.querySelector('.readme-side__desc').textContent = lang === 'en' ? project.descriptionEn : project.description;
+        readmeSide.querySelector('.readme-side__desc').textContent = pickLang(project, 'description', lang);
         readmeSide.querySelector('.readme-side__tags').innerHTML = project.tags.map(t => `<span>${t}</span>`).join('');
         const git = readmeSide.querySelector('.readme-side__git');
         const targetUrl = project.demoUrl || project.url;
         const isDemo = Boolean(project.demoUrl);
         const btnText = isDemo
-            ? (lang === 'en' ? 'Open Live Demo' : 'Mở Live Demo')
-            : (lang === 'en' ? (project.linkLabelEn || 'GitHub') : (project.linkLabelVi || 'GitHub'));
+            ? (lang === 'en' ? 'Open Live Demo' : (lang === 'zh' ? '打开在线演示' : 'Mở Live Demo'))
+            : (lang === 'en'
+                ? (project.linkLabelEn || 'GitHub')
+                : (lang === 'zh' ? (project.linkLabelZh || project.linkLabelEn || 'GitHub') : (project.linkLabelVi || 'GitHub')));
         git.setAttribute('href', targetUrl);
         git.setAttribute('aria-label', `${btnText}: ${project.title}`);
         const labelSpan = git.querySelector('span');

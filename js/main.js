@@ -59,7 +59,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         const mobileDevice = window.matchMedia('(max-width: 767px), (pointer: coarse)').matches;
-        const duration = mobileDevice ? 1600 : 2800;
+        const duration = mobileDevice ? 750 : 1500;
         const startTime = performance.now();
         // Ease in-out so the count starts gently, speeds up, then settles on 100
         const ease = t => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
@@ -84,10 +84,11 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     /* ========================================================================
-       2. BILINGUAL I18N SYSTEM (VI DEFAULT / EN)
+       2. TRILINGUAL I18N SYSTEM (VI DEFAULT / EN / ZH)
        ======================================================================== */
-    const btnEn = document.getElementById('langEn');
     const btnVi = document.getElementById('langVi');
+    const btnEn = document.getElementById('langEn');
+    const btnZh = document.getElementById('langZh');
 
     try {
         localStorage.removeItem('preferred-lang');
@@ -96,23 +97,24 @@ document.addEventListener('DOMContentLoaded', () => {
     let currentLang = 'vi';
     try {
         const savedLang = sessionStorage.getItem('preferred-lang');
-        if (savedLang === 'en' || savedLang === 'vi') {
+        if (savedLang === 'en' || savedLang === 'vi' || savedLang === 'zh') {
             currentLang = savedLang;
         }
     } catch (e) {}
 
     function switchLang(lang) {
+        if (lang !== 'vi' && lang !== 'en' && lang !== 'zh') lang = 'vi';
         currentLang = lang;
         try {
             sessionStorage.setItem('preferred-lang', lang);
         } catch (e) {}
 
-        document.documentElement.lang = lang;
+        document.documentElement.lang = lang === 'zh' ? 'zh-CN' : lang;
+        document.documentElement.dataset.lang = lang;
 
-        if (btnVi && btnEn) {
-            btnVi.classList.toggle('is-active', lang === 'vi');
-            btnEn.classList.toggle('is-active', lang === 'en');
-        }
+        if (btnVi) btnVi.classList.toggle('is-active', lang === 'vi');
+        if (btnEn) btnEn.classList.toggle('is-active', lang === 'en');
+        if (btnZh) btnZh.classList.toggle('is-active', lang === 'zh');
 
         document.querySelectorAll('[data-i18n]').forEach(el => {
             const key = el.getAttribute('data-i18n');
@@ -151,8 +153,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
     }
 
-    if (btnEn) btnEn.addEventListener('click', () => switchLang('en'));
     if (btnVi) btnVi.addEventListener('click', () => switchLang('vi'));
+    if (btnEn) btnEn.addEventListener('click', () => switchLang('en'));
+    if (btnZh) btnZh.addEventListener('click', () => switchLang('zh'));
 
     /* ========================================================================
        3. THEME ENGINE (OBSIDIAN DARK / EDITORIAL IVORY LIGHT)
@@ -384,8 +387,16 @@ document.addEventListener('DOMContentLoaded', () => {
                 const ch = DATA.chapters.find(c => c.id === currentId) || DATA.chapters[0];
                 if (ch) {
                     if (hudChapterCode) hudChapterCode.textContent = ch.code;
-                    if (hudChapterName) hudChapterName.textContent = currentLang === 'en' ? ch.labelEn : ch.labelVi;
+                    if (hudChapterName) {
+                        hudChapterName.textContent = currentLang === 'en'
+                            ? ch.labelEn
+                            : (currentLang === 'zh' ? (ch.labelZh || ch.labelEn) : ch.labelVi);
+                    }
                 }
+            }
+
+            if (window.TPL.Effects && window.TPL.Effects.syncMobileDock) {
+                window.TPL.Effects.syncMobileDock(currentId);
             }
         }
     }
@@ -485,6 +496,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (window.TPL.RoadIntro) window.TPL.RoadIntro.init();
     if (window.TPL.SkillViz) window.TPL.SkillViz.init();
     if (window.TPL.AfterSpace) window.TPL.AfterSpace.init();
+    if (window.TPL.Effects) window.TPL.Effects.init();
     switchLang(currentLang);
     bindMagneticElements();
     cacheSectionMetrics();

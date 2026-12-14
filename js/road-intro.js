@@ -300,7 +300,9 @@ window.TPL.RoadIntro = (function () {
     }
 
     function currentLang() {
-        return document.documentElement.lang === 'en' ? 'en' : 'vi';
+        const dl = document.documentElement.dataset.lang;
+        if (dl === 'en' || dl === 'zh' || dl === 'vi') return dl;
+        return document.documentElement.lang === 'en' ? 'en' : (document.documentElement.lang.startsWith('zh') ? 'zh' : 'vi');
     }
 
     function readLabels() {
@@ -384,13 +386,17 @@ window.TPL.RoadIntro = (function () {
         const host = section.querySelector('[data-ri-pipeline]');
         const DATA = window.TPL.DATA;
         if (!host || !DATA || !DATA.systemPipeline) return;
-        const en = currentLang() === 'en';
-        host.innerHTML = DATA.systemPipeline.map(st => `
+        const lang = currentLang();
+        host.innerHTML = DATA.systemPipeline.map(st => {
+            const title = lang === 'en' ? st.titleEn : (lang === 'zh' ? (st.titleZh || st.titleEn) : st.titleVi);
+            const desc = lang === 'en' ? st.descEn : (lang === 'zh' ? (st.descZh || st.descEn) : st.descVi);
+            return `
             <li class="ri-flow__node" data-ri-item>
                 <span class="ri-flow__dot"><span>${st.step}</span></span>
-                <h3 class="ri-flow__title">${en ? st.titleEn : st.titleVi}</h3>
-                <p class="ri-flow__text">${en ? st.descEn : st.descVi}</p>
-            </li>`).join('');
+                <h3 class="ri-flow__title">${title}</h3>
+                <p class="ri-flow__text">${desc}</p>
+            </li>`;
+        }).join('');
     }
 
     // Every animated piece of a block in document order: whole items, single words of a split title,
