@@ -7,7 +7,7 @@
 
 ## Overview
 
-Personal portfolio website highlighting Full-Stack engineering, AI workflow automation, featured projects, and media appearances. Designed with an interactive, framework-free architecture featuring custom Canvas animations, responsive layouts, and bilingual Vietnamese–English support.
+Personal portfolio website live at **https://duykhanh.cv/** highlighting 7+ years of Full-Stack engineering at Endava Vietnam, AI workflow automation, CV-S3 2026 (Springer) publications, live project demos, certifications, and press features. Designed with an interactive, framework-free architecture featuring custom Canvas animations, responsive layouts, and bilingual Vietnamese–English support.
 
 ## Key Highlights
 
@@ -45,4 +45,4 @@ Then visit `http://localhost:3000`.
 
 ---
 
-Khánh Nguyễn | LinkedIn: https://www.linkedin.com/in/khanhnguyen-it/ | GitHub: https://github.com/ndkhanhit | Zalo/Phone: 0857 484 886
+Khánh Nguyễn | Portfolio: https://duykhanh.cv/ | LinkedIn: https://www.linkedin.com/in/khanhnguyen-it/ | GitHub: https://github.com/ndkhanhit | Zalo/Phone: 0857 484 886

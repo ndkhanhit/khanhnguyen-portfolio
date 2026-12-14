@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * TẠ PHÚC LÂM — CINEMATIC INTERACTIVE PORTFOLIO (2026)
+ * NGUYỄN DUY KHÁNH — CINEMATIC INTERACTIVE PORTFOLIO (2026)
  * MODULE 05: HIGH-PERFORMANCE ORCHESTRATOR, I18N, THEME, CURSOR & HUD
  * - Cached section offsets (zero getBoundingClientRect layout thrashing on scroll)
  * - State-diffed HUD & nav-link updates (zero redundant DOM writes)

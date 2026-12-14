@@ -1,5 +1,5 @@
 /* ============================================================================
-   TẠ PHÚC LÂM — CINEMATIC INTERACTIVE PORTFOLIO (2026)
+   NGUYỄN DUY KHÁNH — CINEMATIC INTERACTIVE PORTFOLIO (2026)
    HIGH-PERFORMANCE DESIGN SYSTEM & MOTION ARCHITECTURE (60-120FPS)
    - Native utility foundation (zero Tailwind Play CDN MutationObserver lag)
    - Zero backdrop-filter overdraw on scrolling panels
@@ -3704,5 +3704,149 @@ button:focus-visible {
     }
     #cursor-dot, #cursor-ring {
         display: none !important;
+    }
+}
+
+
+/* ============================================================================
+   PORTFOLIO 2026 ENHANCEMENTS: DEMO ACTIONS, PRESS GRID, 4-COL CONTACT
+   ============================================================================ */
+.project-card__actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.project-card__link--demo {
+    border-color: var(--border-accent);
+    color: var(--accent-primary);
+}
+
+.project-card:hover .project-card__link--demo,
+.project-card:focus-visible .project-card__link--demo {
+    background: transparent;
+    color: var(--accent-primary);
+    border-color: var(--accent-primary);
+}
+
+.project-card__link--demo:hover {
+    background: var(--accent-primary) !important;
+    color: #05070c !important;
+}
+
+.more-demos-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 18px 24px;
+    border-radius: 16px;
+    border: 1px solid var(--border-hairline);
+    background: var(--bg-panel);
+}
+
+.more-demos-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.more-demo-pill {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    padding: 7px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--border-hairline);
+    color: var(--text-primary);
+    background: var(--bg-Subtle);
+    transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+}
+
+.more-demo-pill:hover {
+    border-color: var(--accent-primary);
+    color: var(--accent-primary);
+}
+
+.pub-cert-link {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--accent-primary);
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--border-accent);
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.pub-cert-link:hover {
+    background: var(--accent-primary);
+    color: #05070c;
+}
+
+.press-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.press-card {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 22px;
+    border-radius: 16px;
+    transition: border-color 0.25s ease, transform 0.25s ease, background-color 0.25s ease;
+}
+
+.press-card:hover {
+    border-color: var(--border-accent);
+    background: var(--bg-panel-hover);
+    transform: translateY(-3px);
+}
+
+.press-card__source {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent-primary);
+}
+
+.press-card__title {
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.35;
+    color: var(--text-primary);
+}
+
+.press-card__desc {
+    font-size: 0.84rem;
+    line-height: 1.55;
+    color: var(--text-secondary);
+}
+
+.contact-grid-4 {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+}
+
+@media (max-width: 1120px) {
+    .press-grid,
+    .contact-grid-4 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 640px) {
+    .press-grid,
+    .contact-grid-4 {
+        grid-template-columns: 1fr;
+    }
+    .project-card__foot {
+        flex-direction: column;
+        align-items: flex-start;
     }
 }

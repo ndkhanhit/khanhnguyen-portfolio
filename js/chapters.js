@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * TẠ PHÚC LÂM — CINEMATIC INTERACTIVE PORTFOLIO (2026)
+ * NGUYỄN DUY KHÁNH — CINEMATIC INTERACTIVE PORTFOLIO (2026)
  * MODULE 04: CHAPTER RENDERING & SOFT CARD REVEALS
  * - Project cards and the two-row achievements grid are rendered from TPL.DATA
  * - A project card opens its repository README, with a small summary card and GitHub link beside it
@@ -34,16 +34,34 @@ window.TPL.Chapters = (function () {
         const projects = window.TPL.DATA ? window.TPL.DATA.projects : [];
         if (!grid || !projects.length) return;
 
-        const readLabel = lang === 'en' ? 'Read README' : 'Xem README';
+        const readLabel = lang === 'en' ? 'Read Overview' : 'Xem chi tiết';
         const gitLabel = lang === 'en' ? 'Open on GitHub' : 'Mở trên GitHub';
+        const demoLabel = lang === 'en' ? 'Live Demo' : 'Xem Demo';
         grid.innerHTML = projects.map((project, idx) => {
             const typeText = lang === 'en' ? project.typeEn : project.type;
             const descText = lang === 'en' ? project.descriptionEn : project.description;
             const tagsHtml = project.tags.map(t => `<span>${t}</span>`).join('');
+            const isGithub = /github\.com\//i.test(project.url || '');
+            const primaryLabel = lang === 'en'
+                ? (project.linkLabelEn || 'GitHub')
+                : (project.linkLabelVi || 'GitHub');
+            const demoBtnHtml = project.demoUrl ? `
+                    <a class="project-card__link project-card__link--demo"
+                       href="${project.demoUrl}"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       data-cursor-label="DEMO ↗"
+                       aria-label="${demoLabel}: ${project.title}">
+                        <span>Demo</span>
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+                    </a>` : '';
+            const primaryIconHtml = isGithub
+                ? `<svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="${GITHUB_MARK}"/></svg>`
+                : `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>`;
 
             return `
             <article class="project-card" data-reveal data-project-idx="${idx}" role="button" tabindex="0"
-                     aria-haspopup="dialog" aria-label="${readLabel}: ${project.title}" data-cursor-label="GITHUB">
+                     aria-haspopup="dialog" aria-label="${readLabel}: ${project.title}" data-cursor-label="INSPECT">
                 <div class="project-card__top">
                     <span class="project-card__num">${project.index}</span>
                     <span class="project-card__type">${typeText}</span>
@@ -52,15 +70,18 @@ window.TPL.Chapters = (function () {
                 <p class="project-card__desc">${descText}</p>
                 <div class="project-card__foot">
                     <div class="project-card__tags">${tagsHtml}</div>
-                    <a class="project-card__link"
-                       href="${project.url}"
-                       target="_blank"
-                       rel="noopener noreferrer"
-                       data-cursor-label="GITHUB ↗"
-                       aria-label="${gitLabel}: ${project.title}">
-                        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="${GITHUB_MARK}"/></svg>
-                        <span>GitHub</span>
-                    </a>
+                    <div class="project-card__actions">
+                        ${demoBtnHtml}
+                        <a class="project-card__link"
+                           href="${project.url}"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           data-cursor-label="${isGithub ? 'GITHUB ↗' : 'OPEN ↗'}"
+                           aria-label="${isGithub ? gitLabel : primaryLabel}: ${project.title}">
+                            ${primaryIconHtml}
+                            <span>${primaryLabel}</span>
+                        </a>
+                    </div>
                 </div>
             </article>`;
         }).join('');
@@ -155,6 +176,16 @@ window.TPL.Chapters = (function () {
         readmeModal.querySelector('.readme-modal__close').focus();
         readmeBody.scrollTop = 0;
 
+        const fileLabelEl = readmeModal.querySelector('.readme-modal__file');
+        const localSummary = lang === 'en' ? project.localSummaryEn : project.localSummaryVi;
+        if (localSummary || !repo) {
+            if (fileLabelEl) fileLabelEl.textContent = lang === 'en' ? 'PROJECT DOSSIER' : 'HỒ SƠ DỰ ÁN';
+            const fallbackSummary = lang === 'en' ? (project.summaryEn || project.descriptionEn) : (project.summaryVi || project.description);
+            readmeBody.innerHTML = localSummary || `<p>${fallbackSummary}</p>`;
+            return;
+        }
+        if (fileLabelEl) fileLabelEl.textContent = 'README.md';
+
         if (readmeCache[repo]) {
             readmeBody.innerHTML = readmeCache[repo];
             return;
@@ -168,9 +199,8 @@ window.TPL.Chapters = (function () {
             })
             .catch(() => {
                 if (request !== readmeRequest) return;
-                setReadmeState(lang === 'en'
-                    ? 'Could not load the README right now. Please try again later.'
-                    : 'Chưa tải được README lúc này. Bạn thử lại sau nhé.');
+                const fallbackSummary = lang === 'en' ? (project.summaryEn || project.descriptionEn) : (project.summaryVi || project.description);
+                readmeBody.innerHTML = `<p>${fallbackSummary}</p>`;
             });
     }
 
@@ -182,8 +212,15 @@ window.TPL.Chapters = (function () {
         readmeSide.querySelector('.readme-side__desc').textContent = lang === 'en' ? project.descriptionEn : project.description;
         readmeSide.querySelector('.readme-side__tags').innerHTML = project.tags.map(t => `<span>${t}</span>`).join('');
         const git = readmeSide.querySelector('.readme-side__git');
-        git.setAttribute('href', project.url);
-        git.setAttribute('aria-label', `${lang === 'en' ? 'Open on GitHub' : 'Mở trên GitHub'}: ${project.title}`);
+        const targetUrl = project.demoUrl || project.url;
+        const isDemo = Boolean(project.demoUrl);
+        const btnText = isDemo
+            ? (lang === 'en' ? 'Open Live Demo' : 'Mở Live Demo')
+            : (lang === 'en' ? (project.linkLabelEn || 'GitHub') : (project.linkLabelVi || 'GitHub'));
+        git.setAttribute('href', targetUrl);
+        git.setAttribute('aria-label', `${btnText}: ${project.title}`);
+        const labelSpan = git.querySelector('span');
+        if (labelSpan) labelSpan.textContent = btnText;
     }
 
     function closeReadme() {
